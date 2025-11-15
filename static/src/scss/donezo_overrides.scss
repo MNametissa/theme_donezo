@@ -770,6 +770,7 @@ button i, a i, span i, div i {
             order: 1 !important; // Ensure it's first
             flex-shrink: 0 !important;
             padding-right: $donezo-spacing-md !important;
+            padding-left: $donezo-spacing-sm !important; // Space from left border
             display: flex !important;
             align-items: flex-start !important;
             padding-top: 4px !important;
@@ -806,6 +807,7 @@ button i, a i, span i, div i {
                     width: 20px !important;
                     height: 20px !important;
                     cursor: pointer !important;
+                    margin-left: 0 !important; // Override global checkbox margin
 
                     &:checked {
                         background-color: $donezo-primary !important;
