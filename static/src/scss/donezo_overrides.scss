@@ -737,10 +737,12 @@ button i, a i, span i, div i {
         border: 1px solid $donezo-border-light !important;
         border-radius: $donezo-card-radius !important;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
-        padding: $donezo-spacing-xl !important;
+        padding: $donezo-spacing-lg !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
 
         .card-body {
-            padding: $donezo-spacing-lg !important;
+            padding: $donezo-spacing-md !important;
         }
     }
 
@@ -801,8 +803,8 @@ button i, a i, span i, div i {
         border: 1px solid $donezo-border-color !important;
         border-radius: $donezo-input-radius !important;
         color: $donezo-text-primary !important;
-        padding: 12px 16px !important;
-        font-size: $donezo-font-size-base !important;
+        padding: 8px 12px !important;
+        font-size: $donezo-font-size-sm !important;
         transition: all $donezo-transition-fast;
 
         &::placeholder {
@@ -828,9 +830,9 @@ button i, a i, span i, div i {
         border-color: $donezo-primary !important;
         color: $donezo-text-white !important;
         border-radius: $donezo-btn-radius !important;
-        padding: 12px 24px !important;
+        padding: 8px 16px !important;
         font-weight: $donezo-font-weight-semibold !important;
-        font-size: $donezo-font-size-base !important;
+        font-size: $donezo-font-size-sm !important;
         width: 100% !important;
         transition: all $donezo-transition-fast;
 
