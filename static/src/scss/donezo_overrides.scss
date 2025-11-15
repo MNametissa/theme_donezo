@@ -739,19 +739,41 @@ button i, a i, span i, div i {
 .o_form_view.o_xxl_form_view,
 .o_settings_container {
     background-color: $donezo-bg-secondary !important;
+    padding: $donezo-spacing-lg !important;
 
-    // Settings sections
-    .o_setting_box {
+    // Settings sections/cards
+    .o_setting_box,
+    .app_settings_block {
         background-color: $donezo-bg-primary !important;
         border: 1px solid $donezo-border-light !important;
         border-radius: $donezo-card-radius !important;
-        padding: $donezo-spacing-lg !important;
-        margin-bottom: $donezo-spacing-md !important;
+        padding: $donezo-spacing-xl !important;
+        margin-bottom: $donezo-spacing-lg !important;
         box-shadow: $donezo-card-shadow !important;
+        transition: all $donezo-transition-fast;
 
         &:hover {
-            border-color: $donezo-border-color !important;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+            border-color: $donezo-primary !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+            transform: translateY(-2px);
+        }
+
+        // Setting title
+        .o_setting_title,
+        h2, h3, h4 {
+            color: $donezo-text-primary !important;
+            font-weight: $donezo-font-weight-semibold !important;
+            font-size: $donezo-font-size-lg !important;
+            margin-bottom: $donezo-spacing-sm !important;
+        }
+
+        // Setting description
+        .text-muted,
+        .o_form_label_empty,
+        small {
+            color: $donezo-text-secondary !important;
+            font-size: $donezo-font-size-sm !important;
+            line-height: 1.6 !important;
         }
 
         .o_setting_left_pane {
@@ -795,30 +817,75 @@ button i, a i, span i, div i {
         }
     }
 
-    // Settings tabs
-    .o_settings_header {
+    // Settings left navigation panel
+    .o_settings_container > .o_settings_list,
+    .settings_tab {
         background-color: $donezo-bg-primary !important;
-        border-bottom: 1px solid $donezo-border-light !important;
+        border-right: 1px solid $donezo-border-light !important;
         padding: $donezo-spacing-md !important;
-        margin-bottom: $donezo-spacing-lg !important;
+        position: sticky;
+        top: 0;
 
-        .nav-link {
-            color: $donezo-text-secondary !important;
-            border: none !important;
-            padding: $donezo-spacing-sm $donezo-spacing-md !important;
+        .settings_tab_link,
+        .nav-link,
+        button {
+            display: flex !important;
+            align-items: center !important;
+            gap: $donezo-spacing-sm !important;
+            padding: $donezo-spacing-md !important;
+            margin-bottom: $donezo-spacing-xs !important;
             border-radius: $donezo-radius-lg !important;
+            border: none !important;
+            background: transparent !important;
+            color: $donezo-text-secondary !important;
+            font-weight: $donezo-font-weight-medium !important;
             transition: all $donezo-transition-fast;
+            text-align: left !important;
+            width: 100% !important;
+
+            // Icons in navigation
+            i, .fa, [class*="fa-"] {
+                color: $donezo-text-secondary !important;
+                font-size: $donezo-font-size-lg !important;
+                width: 24px !important;
+                transition: color $donezo-transition-fast;
+            }
 
             &:hover {
                 background-color: $donezo-bg-tertiary !important;
                 color: $donezo-text-primary !important;
+
+                i, .fa, [class*="fa-"] {
+                    color: $donezo-primary !important;
+                }
             }
 
-            &.active {
-                background-color: $donezo-primary !important;
-                color: $donezo-text-white !important;
+            &.active,
+            &.selected {
+                background-color: $donezo-accent !important;
+                color: $donezo-primary !important;
                 font-weight: $donezo-font-weight-semibold !important;
+
+                i, .fa, [class*="fa-"] {
+                    color: $donezo-primary !important;
+                }
             }
+        }
+    }
+
+    // Settings header/tabs
+    .o_settings_header {
+        background-color: $donezo-bg-primary !important;
+        border-bottom: 2px solid $donezo-border-light !important;
+        padding: $donezo-spacing-lg !important;
+        margin-bottom: $donezo-spacing-xl !important;
+        border-radius: $donezo-card-radius $donezo-card-radius 0 0 !important;
+
+        h1, .o_form_title {
+            color: $donezo-text-primary !important;
+            font-size: $donezo-font-size-3xl !important;
+            font-weight: $donezo-font-weight-bold !important;
+            margin: 0 !important;
         }
     }
 
@@ -836,36 +903,84 @@ button i, a i, span i, div i {
     }
 
     // Settings buttons
-    .btn-primary {
+    .btn-primary,
+    button.btn-primary {
         background-color: $donezo-primary !important;
         border-color: $donezo-primary !important;
+        color: $donezo-text-white !important;
+        padding: 10px 20px !important;
+        border-radius: $donezo-btn-radius !important;
+        font-weight: $donezo-font-weight-semibold !important;
+        transition: all $donezo-transition-fast;
 
         &:hover {
             background-color: $donezo-primary-hover !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba($donezo-primary, 0.3) !important;
         }
     }
 
     .btn-secondary {
-        background-color: $donezo-bg-secondary !important;
-        border-color: $donezo-border-color !important;
+        background-color: $donezo-bg-primary !important;
+        border: 1px solid $donezo-border-color !important;
         color: $donezo-text-primary !important;
+        padding: 10px 20px !important;
+        border-radius: $donezo-btn-radius !important;
+        font-weight: $donezo-font-weight-medium !important;
 
         &:hover {
             background-color: $donezo-bg-tertiary !important;
             border-color: $donezo-primary !important;
         }
     }
+
+    .btn-link {
+        color: $donezo-primary !important;
+        font-weight: $donezo-font-weight-medium !important;
+        text-decoration: none !important;
+
+        &:hover {
+            color: $donezo-primary-hover !important;
+            text-decoration: underline !important;
+        }
+
+        i, .fa {
+            margin-right: $donezo-spacing-xs !important;
+        }
+    }
+
+    // Save/Discard buttons at top
+    .o_control_panel {
+        .o_cp_buttons {
+            gap: $donezo-spacing-sm !important;
+
+            .btn {
+                padding: 10px 24px !important;
+                border-radius: $donezo-btn-radius !important;
+                font-weight: $donezo-font-weight-semibold !important;
+            }
+        }
+    }
 }
 
-// Hide About section in settings
+// Hide About section and Odoo branding in settings
 .o_settings_container {
     // Hide About/Company Information section
     .o_setting_box:has([name="company_informations"]),
     .o_setting_box:has([string*="About"]),
     .app_settings_block:has([string*="About"]),
     [data-key="about"],
-    [data-string="About"] {
+    [data-string="About"],
+    .settings_tab_link:has([string*="About"]) {
         display: none !important;
+    }
+
+    // Two-column grid for setting cards
+    .o_settings_container_main {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)) !important;
+        gap: $donezo-spacing-lg !important;
+        padding: $donezo-spacing-lg !important;
     }
 }
 
