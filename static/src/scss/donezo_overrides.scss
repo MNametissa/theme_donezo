@@ -40,6 +40,39 @@ a[href="/web/database/manager"] {
     display: none !important;
 }
 
+// Override all link colors globally
+a {
+    color: $donezo-primary !important;
+    text-decoration: none !important;
+
+    &:hover {
+        color: $donezo-primary-hover !important;
+        text-decoration: underline !important;
+    }
+
+    &:visited {
+        color: $donezo-primary !important;
+    }
+
+    &:active {
+        color: $donezo-primary-dark !important;
+    }
+}
+
+// Remove default focus outline colors
+*:focus,
+*:focus-visible {
+    outline-color: $donezo-primary !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: $donezo-primary !important;
+    outline-color: $donezo-primary !important;
+    box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+}
+
 // -----------------------------------------------------------------------------
 // Search Panel / Filters Sidebar
 // -----------------------------------------------------------------------------
@@ -746,6 +779,12 @@ button i, a i, span i, div i {
 .o_login_page,
 .oe_login_form {
     background-color: $donezo-bg-secondary !important;
+    color: $donezo-text-primary !important;
+
+    // All text elements
+    *, h1, h2, h3, h4, h5, h6, p, span, div, label {
+        color: $donezo-text-primary !important;
+    }
 
     // Login form card
     .card, .o_login_auth {
@@ -822,6 +861,7 @@ button i, a i, span i, div i {
         padding: 8px 12px !important;
         font-size: $donezo-font-size-sm !important;
         transition: all $donezo-transition-fast;
+        box-shadow: none !important;
 
         &::placeholder {
             color: $donezo-text-muted !important;
@@ -831,11 +871,30 @@ button i, a i, span i, div i {
             outline: none !important;
             border-color: $donezo-primary !important;
             background-color: $donezo-bg-primary !important;
-            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1) !important;
+            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
         }
 
         &:hover:not(:focus) {
             border-color: $donezo-primary !important;
+        }
+
+        // Remove any default Odoo outline colors
+        &:focus-visible {
+            outline: none !important;
+            outline-color: transparent !important;
+        }
+    }
+
+    // Specific input text colors
+    input {
+        color: $donezo-text-primary !important;
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus {
+            -webkit-text-fill-color: $donezo-text-primary !important;
+            -webkit-box-shadow: 0 0 0 1000px $donezo-bg-secondary inset !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
     }
 
@@ -881,16 +940,43 @@ button i, a i, span i, div i {
             color: $donezo-primary-hover !important;
             text-decoration: underline !important;
         }
+
+        &:visited {
+            color: $donezo-primary !important;
+        }
+    }
+
+    // Form field containers
+    .field-login,
+    .field-password,
+    .form-field,
+    .o_login_field {
+        margin-bottom: $donezo-spacing-md !important;
+
+        // Helper text
+        small, .form-text {
+            color: $donezo-text-secondary !important;
+            font-size: $donezo-font-size-xs !important;
+        }
     }
 
     // "Log in as superuser" link
     .text-center a,
     .o_login_auth + a {
-        color: $donezo-text-secondary !important;
+        color: $donezo-primary !important;
         font-size: $donezo-font-size-sm !important;
 
         &:hover {
-            color: $donezo-primary !important;
+            color: $donezo-primary-hover !important;
+        }
+    }
+
+    // All links should be green
+    a, a:link, a:visited, a:hover, a:active {
+        color: $donezo-primary !important;
+
+        &:hover {
+            color: $donezo-primary-hover !important;
         }
     }
 
