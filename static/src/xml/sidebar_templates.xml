@@ -48,7 +48,7 @@
                                 <!-- Submenu (nested children) -->
                                 <t t-if="hasChildren(menu)">
                                     <ul class="donezo-sidebar-submenu" t-att-class="{ 'expanded': isMenuExpanded(menu) }">
-                                        <t t-foreach="menu.children" t-as="submenu" t-key="submenu.id">
+                                        <t t-foreach="menu.childrenTree" t-as="submenu" t-key="submenu.id">
                                             <li>
                                                 <a class="donezo-sidebar-item donezo-sidebar-subitem"
                                                    t-att-class="{ 'active': isMenuActive(submenu) }"
@@ -95,18 +95,6 @@
                     </ul>
                 </div>
 
-            </div>
-
-            <!-- Download Mobile App Card -->
-            <div class="donezo-download-app">
-                <div class="donezo-download-icon">
-                    <i class="fa fa-mobile-alt"/>
-                </div>
-                <div class="donezo-download-title">Download our Mobile App</div>
-                <div class="donezo-download-subtitle">Get it now on another way</div>
-                <button class="donezo-download-btn" t-on-click="onDownloadApp">
-                    Download
-                </button>
             </div>
 
             <!-- Sidebar Footer - User Menu -->

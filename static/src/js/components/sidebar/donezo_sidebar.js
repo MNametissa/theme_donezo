@@ -84,7 +84,7 @@ export class DonezoSidebar extends Component {
      * Check if menu has children
      */
     hasChildren(menu) {
-        return menu.children && menu.children.length > 0;
+        return menu.childrenTree && menu.childrenTree.length > 0;
     }
 
     /**
@@ -268,7 +268,10 @@ export class DonezoSidebar extends Component {
      */
     onSettingsClick() {
         this.closeUserDropdown();
-        this.actionService.doAction("base.action_res_config_settings");
+        this.actionService.doAction({
+            type: 'ir.actions.client',
+            tag: 'res_config_settings',
+        });
     }
 
     /**
@@ -277,13 +280,5 @@ export class DonezoSidebar extends Component {
     onLogout() {
         this.closeUserDropdown();
         window.location = "/web/session/logout?redirect=/web/login";
-    }
-
-    /**
-     * Download mobile app
-     */
-    onDownloadApp() {
-        // Placeholder - could link to app store or show QR code
-        console.log("Download mobile app clicked");
     }
 }
