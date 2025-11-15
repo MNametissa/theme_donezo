@@ -63,12 +63,17 @@ a {
     }
 }
 
-// Universal input styling
-input:not([type="submit"]):not([type="button"]):not([type="reset"]),
+// Universal input styling - consistent sizing across all pages
+input:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
 textarea,
 select,
 .form-control,
-.o_input {
+.o_input,
+.o_field_widget input {
+    padding: 8px 12px !important;
+    font-size: $donezo-font-size-sm !important;
+    line-height: 1.5 !important;
+    min-height: 38px !important;
     border-color: $donezo-border-color !important;
     background-color: $donezo-bg-primary !important;
     color: $donezo-text-primary !important;
@@ -101,6 +106,20 @@ select,
         color: $donezo-text-muted !important;
         cursor: not-allowed;
     }
+}
+
+// Textarea specific sizing
+textarea,
+.o_field_text textarea {
+    min-height: 80px !important;
+    padding: 8px 12px !important;
+}
+
+// Select dropdowns
+select,
+.o_field_widget select {
+    padding: 8px 12px !important;
+    min-height: 38px !important;
 }
 
 // Checkbox and radio button styling
@@ -761,15 +780,9 @@ button i, a i, span i, div i {
                 font-weight: $donezo-font-weight-medium !important;
             }
 
+            // Inputs inherit universal sizing
             input, select, textarea {
-                border-color: $donezo-border-color !important;
-                background-color: $donezo-bg-primary !important;
-                color: $donezo-text-primary !important;
-
-                &:focus {
-                    border-color: $donezo-primary !important;
-                    box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
-                }
+                // Sizing comes from universal styles above
             }
 
             .btn-link {
@@ -1083,39 +1096,16 @@ button i, a i, span i, div i {
         margin-bottom: $donezo-spacing-xs !important;
     }
 
-    // Form inputs
+    // Form inputs (login page specific overrides for background)
     input[type="text"],
     input[type="email"],
     input[type="password"],
     .form-control {
         background-color: $donezo-bg-secondary !important;
-        border: 1px solid $donezo-border-color !important;
-        border-radius: $donezo-input-radius !important;
-        color: $donezo-text-primary !important;
-        padding: 8px 12px !important;
-        font-size: $donezo-font-size-sm !important;
-        transition: all $donezo-transition-fast;
-        box-shadow: none !important;
-
-        &::placeholder {
-            color: $donezo-text-muted !important;
-        }
+        // Size inherited from universal input styles
 
         &:focus {
-            outline: none !important;
-            border-color: $donezo-primary !important;
             background-color: $donezo-bg-primary !important;
-            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
-        }
-
-        &:hover:not(:focus) {
-            border-color: $donezo-primary !important;
-        }
-
-        // Remove any default Odoo outline colors
-        &:focus-visible {
-            outline: none !important;
-            outline-color: transparent !important;
         }
     }
 
