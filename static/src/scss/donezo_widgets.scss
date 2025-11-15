@@ -126,6 +126,42 @@
             font-size: $donezo-font-size-2xl;
         }
     }
+
+    // First metric card - green gradient (matches reference design)
+    &.donezo-metric-card-primary,
+    &:first-child {
+        background: linear-gradient(135deg, $donezo-gradient-start, $donezo-gradient-end);
+        border: none;
+
+        .donezo-metric-value {
+            color: $donezo-text-white;
+        }
+
+        .donezo-metric-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .donezo-metric-icon {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: $donezo-text-white;
+        }
+
+        .donezo-metric-change {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: $donezo-text-white;
+
+            &.positive,
+            &.negative,
+            &.neutral {
+                background-color: rgba(255, 255, 255, 0.2);
+                color: $donezo-text-white;
+            }
+        }
+
+        &:hover {
+            box-shadow: 0 4px 12px rgba($donezo-primary, 0.3);
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------
