@@ -26,8 +26,8 @@
         color: $donezo-text-white;
 
         &:hover:not(:disabled) {
-            background-color: $donezo-primary-medium;
-            border-color: $donezo-primary-medium;
+            background-color: $donezo-primary-hover;
+            border-color: $donezo-primary-hover;
             transform: translateY(-1px);
             box-shadow: 0 4px 8px rgba($donezo-primary, 0.3);
         }
@@ -38,12 +38,12 @@
     }
 
     &.btn-secondary {
-        background-color: $donezo-bg-white;
+        background-color: $donezo-bg-primary;
         border-color: $donezo-border-color;
         color: $donezo-text-primary;
 
         &:hover:not(:disabled) {
-            background-color: $donezo-bg-light;
+            background-color: $donezo-bg-tertiary;
             border-color: $donezo-border-dark;
         }
     }
@@ -75,7 +75,7 @@
         text-decoration: none;
 
         &:hover {
-            color: $donezo-primary-medium;
+            color: $donezo-primary-hover;
             text-decoration: underline;
         }
     }
@@ -97,7 +97,7 @@
     padding: $donezo-spacing-sm $donezo-spacing-md;
     font-size: $donezo-font-size-sm;
     color: $donezo-text-primary;
-    background-color: $donezo-bg-white;
+    background-color: $donezo-bg-primary;
     transition: all $donezo-transition-fast;
 
     &:focus {
@@ -111,7 +111,7 @@
     }
 
     &:disabled {
-        background-color: $donezo-bg-light;
+        background-color: $donezo-bg-tertiary;
         cursor: not-allowed;
     }
 }
@@ -249,12 +249,12 @@
         transition: all $donezo-transition-fast;
 
         &:hover {
-            background-color: $donezo-bg-light;
+            background-color: $donezo-bg-tertiary;
             color: $donezo-primary;
         }
 
         &:active {
-            background-color: $donezo-accent-pale;
+            background-color: $donezo-accent;
             color: $donezo-primary;
         }
 

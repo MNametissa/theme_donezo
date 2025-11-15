@@ -131,8 +131,8 @@
                 color: $donezo-text-white;
 
                 &:hover {
-                    background-color: $donezo-primary-medium;
-                    border-color: $donezo-primary-medium;
+                    background-color: $donezo-primary-hover;
+                    border-color: $donezo-primary-hover;
                     transform: translateY(-1px);
                     box-shadow: 0 2px 4px rgba($donezo-primary, 0.3);
                 }
@@ -144,7 +144,7 @@
                 color: $donezo-text-primary;
 
                 &:hover {
-                    background-color: $donezo-bg-light;
+                    background-color: $donezo-bg-tertiary;
                     border-color: $donezo-border-dark;
                 }
             }

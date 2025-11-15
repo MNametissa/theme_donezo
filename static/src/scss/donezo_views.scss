@@ -48,7 +48,7 @@
     }
 
     .o_kanban_group {
-        background-color: $donezo-bg-light;
+        background-color: $donezo-bg-tertiary;
         border-radius: $donezo-radius-lg;
         padding: $donezo-spacing-md;
 
@@ -98,7 +98,7 @@
         overflow: hidden;
 
         thead {
-            background-color: $donezo-bg-light;
+            background-color: $donezo-bg-tertiary;
             border-bottom: 2px solid $donezo-border-color;
 
             th {
@@ -115,7 +115,7 @@
                     transition: background-color $donezo-transition-fast;
 
                     &:hover {
-                        background-color: darken($donezo-bg-light, 3%);
+                        background-color: darken($donezo-bg-tertiary, 3%);
                     }
                 }
 
@@ -124,7 +124,7 @@
                     font-weight: $donezo-font-weight-semibold;
 
                     &:hover {
-                        color: $donezo-primary-medium;
+                        color: $donezo-primary-hover;
                     }
                 }
             }
@@ -162,7 +162,7 @@
                                 text-decoration: none;
 
                                 &:hover {
-                                    color: $donezo-primary-medium;
+                                    color: $donezo-primary-hover;
                                     text-decoration: underline;
                                 }
                             }
@@ -199,7 +199,7 @@
             transition: background-color $donezo-transition-fast;
 
             &:hover:not(:disabled) {
-                background-color: $donezo-bg-light;
+                background-color: $donezo-bg-tertiary;
             }
         }
     }
@@ -227,7 +227,7 @@
                 border-bottom: 1px solid $donezo-border-light;
                 margin: -#{$donezo-spacing-2xl} -#{$donezo-spacing-2xl} $donezo-spacing-xl;
                 padding: $donezo-spacing-md $donezo-spacing-2xl;
-                background-color: $donezo-bg-light;
+                background-color: $donezo-bg-tertiary;
                 border-radius: $donezo-card-radius $donezo-card-radius 0 0;
 
                 .o_statusbar_status {
@@ -243,7 +243,7 @@
                         }
 
                         &.disabled {
-                            background-color: $donezo-bg-light;
+                            background-color: $donezo-bg-tertiary;
                             color: $donezo-text-muted;
                         }
                     }
@@ -340,7 +340,7 @@
                 padding: $donezo-spacing-md;
 
                 &:hover {
-                    background-color: $donezo-bg-light;
+                    background-color: $donezo-bg-tertiary;
                 }
             }
         }
@@ -409,7 +409,7 @@
                     border-color: $donezo-primary;
 
                     &:hover:not(:disabled) {
-                        background-color: $donezo-primary-medium;
+                        background-color: $donezo-primary-hover;
                     }
                 }
 
@@ -418,7 +418,7 @@
                     color: $donezo-text-primary;
 
                     &:hover:not(:disabled) {
-                        background-color: $donezo-bg-light;
+                        background-color: $donezo-bg-tertiary;
                     }
                 }
             }
@@ -439,7 +439,7 @@
             font-weight: $donezo-font-weight-medium;
 
             &:hover {
-                background-color: $donezo-primary-medium;
+                background-color: $donezo-primary-hover;
             }
         }
 

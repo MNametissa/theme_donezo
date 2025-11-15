@@ -179,22 +179,22 @@ $donezo-chart-colors: (
     $donezo-primary,
     $donezo-accent,
     $donezo-primary-light,
-    $donezo-accent-light,
-    $donezo-primary-medium,
+    $donezo-accent-medium,
+    $donezo-primary-hover,
     $donezo-success,
     $donezo-info,
     $donezo-warning
 );
 
 // Progress colors
-$donezo-progress-bg: $donezo-bg-light;
+$donezo-progress-bg: $donezo-bg-tertiary;
 $donezo-progress-bar: $donezo-primary;
 
 // Avatar colors
-$donezo-avatar-bg: $donezo-accent-light;
+$donezo-avatar-bg: $donezo-accent-medium;
 $donezo-avatar-text: $donezo-text-primary;
 
 // Tag/Badge colors
-$donezo-tag-bg: $donezo-accent-pale;
+$donezo-tag-bg: $donezo-accent;
 $donezo-tag-text: $donezo-primary;
 $donezo-tag-radius: $donezo-radius-sm;
