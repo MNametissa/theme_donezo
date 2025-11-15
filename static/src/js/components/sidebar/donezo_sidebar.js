@@ -139,51 +139,53 @@ export class DonezoSidebar extends Component {
     }
 
     /**
-     * Get menu icon class
+     * Get menu icon class (FontAwesome 6 Free Solid)
      */
     getMenuIcon(menu) {
-        // Map common Odoo menu xmlids/names to icons
+        // Map common Odoo menu xmlids/names to FontAwesome 6 icons
         const iconMap = {
             // Dashboard
-            'dashboard': 'fa-th-large',
-            'board': 'fa-th-large',
+            'dashboard': 'fa-table-cells-large',
+            'board': 'fa-table-cells-large',
 
             // CRM & Sales
             'crm': 'fa-handshake',
-            'sale': 'fa-shopping-cart',
-            'sales': 'fa-shopping-cart',
+            'sale': 'fa-cart-shopping',
+            'sales': 'fa-cart-shopping',
 
             // Tasks & Calendar
-            'task': 'fa-check-square',
-            'tasks': 'fa-check-square',
-            'calendar': 'fa-calendar',
+            'task': 'fa-square-check',
+            'tasks': 'fa-square-check',
+            'calendar': 'fa-calendar-days',
 
             // Analytics
-            'analytic': 'fa-chart-bar',
-            'analytics': 'fa-chart-bar',
+            'analytic': 'fa-chart-column',
+            'analytics': 'fa-chart-column',
             'report': 'fa-chart-line',
 
             // Team & People
             'team': 'fa-users',
             'hr': 'fa-users',
             'employees': 'fa-user-tie',
+            'employee': 'fa-user-tie',
 
             // Invoicing & Accounting
             'account': 'fa-file-invoice-dollar',
             'accounting': 'fa-calculator',
             'invoicing': 'fa-file-invoice',
+            'invoice': 'fa-file-invoice',
 
             // Inventory & Manufacturing
             'stock': 'fa-warehouse',
-            'inventory': 'fa-boxes',
+            'inventory': 'fa-boxes-stacked',
             'mrp': 'fa-industry',
-            'manufacturing': 'fa-cogs',
+            'manufacturing': 'fa-gears',
 
             // Purchase
-            'purchase': 'fa-shopping-basket',
+            'purchase': 'fa-basket-shopping',
 
             // Project
-            'project': 'fa-project-diagram',
+            'project': 'fa-diagram-project',
             'timesheet': 'fa-clock',
 
             // Website & E-commerce
@@ -191,14 +193,41 @@ export class DonezoSidebar extends Component {
             'ecommerce': 'fa-store',
 
             // Settings & Apps
-            'settings': 'fa-cog',
-            'setting': 'fa-cog',
-            'apps': 'fa-th',
-            'help': 'fa-question-circle',
-            'logout': 'fa-sign-out-alt',
+            'settings': 'fa-gear',
+            'setting': 'fa-gear',
+            'apps': 'fa-table-cells',
+            'help': 'fa-circle-question',
+            'logout': 'fa-right-from-bracket',
+
+            // Email & Communication
+            'mail': 'fa-envelope',
+            'discuss': 'fa-comments',
+            'chat': 'fa-comments',
+
+            // Documents & Files
+            'document': 'fa-folder-open',
+            'documents': 'fa-folder-open',
+            'file': 'fa-file',
+
+            // Fleet & Vehicles
+            'fleet': 'fa-car',
+            'vehicle': 'fa-car',
+
+            // Point of Sale
+            'pos': 'fa-cash-register',
+            'point_of_sale': 'fa-cash-register',
+
+            // Marketing
+            'marketing': 'fa-bullhorn',
+            'social': 'fa-hashtag',
+
+            // Contacts
+            'contact': 'fa-address-book',
+            'contacts': 'fa-address-book',
+            'partner': 'fa-address-book',
 
             // Default
-            'default': 'fa-circle',
+            'default': 'fa-cube',
         };
 
         // Try to match menu name/xmlid to icon
