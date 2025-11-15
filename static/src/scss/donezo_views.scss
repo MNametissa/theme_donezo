@@ -396,21 +396,60 @@
 // -----------------------------------------------------------------------------
 
 .o_calendar_view {
+    background-color: $donezo-bg-secondary;
+    padding: $donezo-spacing-lg;
+    border-radius: $donezo-card-radius;
+
     .fc {
+        background-color: $donezo-bg-primary;
+        border-radius: $donezo-card-radius;
+        padding: $donezo-spacing-md;
+        box-shadow: $donezo-card-shadow;
+
+        // Toolbar (header with navigation and view buttons)
         .fc-toolbar {
+            margin-bottom: $donezo-spacing-lg;
+            padding: $donezo-spacing-md;
+            background-color: $donezo-bg-secondary;
+            border-radius: $donezo-radius-lg;
+            gap: $donezo-spacing-md;
+
+            .fc-toolbar-title {
+                color: $donezo-text-primary;
+                font-size: $donezo-font-size-2xl;
+                font-weight: $donezo-font-weight-bold;
+                margin: 0;
+            }
+
             .fc-button {
                 border-radius: $donezo-btn-radius;
                 font-weight: $donezo-font-weight-medium;
-                border-color: $donezo-border-color;
+                border: 1px solid $donezo-border-color;
                 transition: all $donezo-transition-fast;
+                padding: 8px 16px;
+                font-size: $donezo-font-size-sm;
 
                 &.fc-button-primary {
                     background-color: $donezo-primary;
                     border-color: $donezo-primary;
+                    color: $donezo-text-white;
 
                     &:hover:not(:disabled) {
                         background-color: $donezo-primary-hover;
+                        border-color: $donezo-primary-hover;
+                        transform: translateY(-1px);
+                        box-shadow: 0 2px 4px rgba($donezo-primary, 0.2);
                     }
+
+                    &:active {
+                        transform: translateY(0);
+                    }
+                }
+
+                &.fc-button-active {
+                    background-color: $donezo-primary !important;
+                    border-color: $donezo-primary !important;
+                    color: $donezo-text-white !important;
                 }
 
                 &:not(.fc-button-primary) {
@@ -419,27 +458,161 @@
 
                     &:hover:not(:disabled) {
                         background-color: $donezo-bg-tertiary;
+                        border-color: $donezo-primary;
                     }
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
                 }
             }
         }
 
-        .fc-daygrid-day,
-        .fc-timegrid-slot {
-            &:hover {
-                background-color: rgba($donezo-primary, 0.02);
+        // Calendar grid
+        .fc-scrollgrid {
+            border: 1px solid $donezo-border-light;
+            border-radius: $donezo-radius-lg;
+            overflow: hidden;
+        }
+
+        // Day headers (Mon, Tue, Wed, etc.)
+        .fc-col-header {
+            background-color: $donezo-bg-secondary;
+
+            .fc-col-header-cell {
+                border-color: $donezo-border-light;
+                padding: $donezo-spacing-sm;
+
+                .fc-col-header-cell-cushion {
+                    color: $donezo-text-secondary;
+                    font-weight: $donezo-font-weight-semibold;
+                    font-size: $donezo-font-size-sm;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
             }
         }
 
+        // Day cells
+        .fc-daygrid-day,
+        .fc-timegrid-slot {
+            border-color: $donezo-border-light;
+            background-color: $donezo-bg-primary;
+            transition: background-color $donezo-transition-fast;
+
+            &:hover {
+                background-color: rgba($donezo-primary, 0.04);
+                cursor: pointer;
+            }
+        }
+
+        // Day numbers
+        .fc-daygrid-day-number {
+            color: $donezo-text-primary;
+            font-weight: $donezo-font-weight-medium;
+            padding: 8px;
+            font-size: $donezo-font-size-sm;
+        }
+
+        // Today
+        .fc-day-today {
+            background-color: rgba($donezo-primary, 0.05) !important;
+
+            .fc-daygrid-day-number {
+                background-color: $donezo-primary;
+                color: $donezo-text-white;
+                border-radius: 50%;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: $donezo-font-weight-bold;
+            }
+        }
+
+        // Weekend days
+        .fc-day-sat,
+        .fc-day-sun {
+            background-color: rgba($donezo-text-secondary, 0.02);
+        }
+
+        // Events
         .fc-event {
             border-radius: $donezo-radius-sm;
-            border-color: $donezo-primary;
+            border: none;
             background-color: $donezo-primary;
             font-size: $donezo-font-size-xs;
             font-weight: $donezo-font-weight-medium;
+            padding: 2px 6px;
+            margin: 2px;
+            transition: all $donezo-transition-fast;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 
             &:hover {
                 background-color: $donezo-primary-hover;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 4px rgba($donezo-primary, 0.3);
+                z-index: 10;
+            }
+
+            .fc-event-title {
+                color: $donezo-text-white;
+                font-weight: $donezo-font-weight-medium;
+            }
+
+            .fc-event-time {
+                color: rgba($donezo-text-white, 0.9);
+                font-size: $donezo-font-size-xs;
+            }
+        }
+
+        // Time grid specific (week/day view)
+        .fc-timegrid-slot {
+            height: 48px;
+            border-color: $donezo-border-light;
+
+            &.fc-timegrid-slot-label {
+                border-color: $donezo-border-light;
+            }
+        }
+
+        .fc-timegrid-axis {
+            background-color: $donezo-bg-secondary;
+            border-color: $donezo-border-light;
+        }
+
+        .fc-timegrid-slot-label-cushion {
+            color: $donezo-text-secondary;
+            font-size: $donezo-font-size-xs;
+            font-weight: $donezo-font-weight-medium;
+        }
+
+        // Month view - more events link
+        .fc-daygrid-more-link {
+            color: $donezo-primary;
+            font-weight: $donezo-font-weight-medium;
+            font-size: $donezo-font-size-xs;
+
+            &:hover {
+                color: $donezo-primary-hover;
+                text-decoration: underline;
+            }
+        }
+
+        // Past days
+        .fc-day-past {
+            .fc-daygrid-day-number {
+                color: $donezo-text-muted;
+            }
+        }
+
+        // Other month days (in month view)
+        .fc-day-other {
+            .fc-daygrid-day-number {
+                color: $donezo-text-muted;
+                opacity: 0.5;
             }
         }
 

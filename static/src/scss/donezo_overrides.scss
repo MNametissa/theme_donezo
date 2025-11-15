@@ -605,3 +605,119 @@ button i, a i, span i, div i {
         display: inline-block !important;
     }
 }
+
+// -----------------------------------------------------------------------------
+// Calendar Popovers & Filter Panel
+// -----------------------------------------------------------------------------
+
+// Calendar event popover
+.o_cw_popover {
+    background-color: $donezo-bg-primary !important;
+    border: 1px solid $donezo-border-color !important;
+    border-radius: $donezo-card-radius !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+    .card-header, .popover-header {
+        background-color: $donezo-bg-secondary !important;
+        color: $donezo-text-primary !important;
+        font-weight: $donezo-font-weight-semibold !important;
+        border-bottom: 1px solid $donezo-border-light !important;
+        border-radius: $donezo-card-radius $donezo-card-radius 0 0 !important;
+    }
+
+    .card-body, .popover-body {
+        background-color: $donezo-bg-primary !important;
+        color: $donezo-text-primary !important;
+    }
+
+    .card-footer, .modal-footer {
+        background-color: $donezo-bg-secondary !important;
+        border-top: 1px solid $donezo-border-light !important;
+        border-radius: 0 0 $donezo-card-radius $donezo-card-radius !important;
+
+        .btn {
+            border-radius: $donezo-btn-radius !important;
+            font-weight: $donezo-font-weight-medium !important;
+        }
+    }
+
+    .list-group-item {
+        background-color: transparent !important;
+        color: $donezo-text-primary !important;
+        border: none !important;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+        }
+    }
+
+    .o_cw_popover_close {
+        color: $donezo-text-secondary !important;
+        transition: color $donezo-transition-fast;
+
+        &:hover {
+            color: $donezo-primary !important;
+        }
+    }
+}
+
+// Calendar filter panel (side panel with filters)
+.o_calendar_filter_panel {
+    background-color: $donezo-bg-primary !important;
+    border-left: 1px solid $donezo-border-light !important;
+
+    .o_calendar_filter_item {
+        padding: $donezo-spacing-sm !important;
+        color: $donezo-text-primary !important;
+        border-radius: $donezo-radius-sm !important;
+        transition: background-color $donezo-transition-fast;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+        }
+
+        input[type="checkbox"] {
+            border-color: $donezo-border-color !important;
+
+            &:checked {
+                background-color: $donezo-primary !important;
+                border-color: $donezo-primary !important;
+            }
+        }
+
+        label {
+            color: $donezo-text-primary !important;
+            font-weight: $donezo-font-weight-normal !important;
+            cursor: pointer;
+        }
+    }
+}
+
+// Calendar filter section headers
+.o_calendar_filter_section {
+    background-color: $donezo-bg-secondary !important;
+    color: $donezo-text-primary !important;
+    font-weight: $donezo-font-weight-semibold !important;
+    padding: $donezo-spacing-md !important;
+    border-bottom: 1px solid $donezo-border-light !important;
+}
+
+// Calendar quick create dialog
+.o_calendar_quick_create {
+    background-color: $donezo-bg-primary !important;
+    border: 1px solid $donezo-border-color !important;
+    border-radius: $donezo-card-radius !important;
+    box-shadow: $donezo-card-shadow-lg !important;
+
+    input, textarea {
+        background-color: $donezo-bg-primary !important;
+        border-color: $donezo-border-color !important;
+        color: $donezo-text-primary !important;
+        border-radius: $donezo-input-radius !important;
+
+        &:focus {
+            border-color: $donezo-primary !important;
+            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1) !important;
+        }
+    }
+}
