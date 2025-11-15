@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Patch WebClient Template to Inject Donezo Sidebar -->
+    <t t-name="web.WebClient" t-inherit="web.WebClient" t-inherit-mode="extension">
+
+        <!-- Replace NavBar with DonezoSidebar -->
+        <xpath expr="//NavBar" position="replace">
+            <DonezoSidebar t-if="!state.fullscreen"/>
+        </xpath>
+
+    </t>
+
+</templates>

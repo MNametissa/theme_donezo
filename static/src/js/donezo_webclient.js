@@ -11,14 +11,7 @@ import { DonezoSidebar } from "./components/sidebar/donezo_sidebar";
  * and modify the layout structure to support left sidebar navigation.
  */
 
-patch(WebClient.prototype, {
-    setup() {
-        super.setup(...arguments);
-        this.DonezoSidebar = DonezoSidebar;
-    },
-});
-
-// Patch WebClient template
+// Patch WebClient to add DonezoSidebar component
 patch(WebClient, {
     components: {
         ...WebClient.components,

@@ -50,6 +50,7 @@
             'theme_donezo/static/src/js/components/widgets/qr_download.js',
 
             # XML Templates
+            'theme_donezo/static/src/xml/webclient_patch.xml',
             'theme_donezo/static/src/xml/sidebar_templates.xml',
             'theme_donezo/static/src/xml/widget_templates.xml',
         ],

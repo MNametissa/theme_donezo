@@ -2,7 +2,6 @@
 
 import { Component, useState } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
-import { registry } from "@web/core/registry";
 
 /**
  * Donezo Sidebar Component
@@ -17,7 +16,7 @@ import { registry } from "@web/core/registry";
 
 export class DonezoSidebar extends Component {
     static template = "theme_donezo.Sidebar";
-    static props = {};
+    static props = ["*"]; // Allow any props (or no props)
 
     setup() {
         this.menuService = useService("menu");
@@ -191,9 +190,3 @@ export class DonezoSidebar extends Component {
         window.location = "/web/session/logout?redirect=/web/login";
     }
 }
-
-// Register the component
-registry.category("main_components").add("DonezoSidebar", {
-    Component: DonezoSidebar,
-    props: {},
-});
