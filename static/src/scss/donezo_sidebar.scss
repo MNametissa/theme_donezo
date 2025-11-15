@@ -245,7 +245,7 @@
 
     // Submenu items (nested)
     &.donezo-sidebar-subitem {
-        padding-left: calc(12px + #{$donezo-spacing-md}); // Account for connector line
+        padding-left: $donezo-spacing-md;
         padding-right: $donezo-spacing-md;
         margin-left: 0;
         margin-right: $donezo-spacing-sm;
@@ -280,17 +280,6 @@
     transition: max-height $donezo-transition-base ease-out;
     position: relative;
 
-    // Connector line
-    &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 8px;
-        width: 1px;
-        background-color: $donezo-border-color;
-    }
-
     &.expanded {
         max-height: 500px; // Arbitrary large value
         margin-top: $donezo-spacing-xs;
@@ -299,17 +288,35 @@
 
     li {
         position: relative;
+        padding-left: 20px; // Space for curved connector
 
-        // Horizontal connector from line to item
+        // Curved connector (L-shape with rounded corner)
         &::before {
             content: '';
             position: absolute;
             left: 0;
+            top: 0;
+            width: 16px;
+            height: 50%;
+            border-left: 1px solid $donezo-border-color;
+            border-bottom: 1px solid $donezo-border-color;
+            border-bottom-left-radius: 8px;
+        }
+
+        // Vertical line connecting to next item
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
             top: 50%;
-            width: 12px;
-            height: 1px;
+            bottom: 0;
+            width: 1px;
             background-color: $donezo-border-color;
-            transform: translateY(-50%);
+        }
+
+        // Last item - no vertical line to next item
+        &:last-child::after {
+            display: none;
         }
     }
 }
