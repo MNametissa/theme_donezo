@@ -125,8 +125,10 @@ select,
 // Checkbox and radio button styling
 input[type="checkbox"],
 input[type="radio"],
-.form-check-input {
+.form-check-input,
+.o_checkbox input {
     border-color: $donezo-border-color !important;
+    margin-left: $donezo-spacing-sm !important; // Space from left edge
 
     &:checked {
         background-color: $donezo-primary !important;
@@ -749,6 +751,7 @@ button i, a i, span i, div i {
         border-radius: $donezo-card-radius !important;
         padding: $donezo-spacing-xl !important;
         margin-bottom: $donezo-spacing-lg !important;
+        margin-right: $donezo-spacing-md !important;
         box-shadow: $donezo-card-shadow !important;
         transition: all $donezo-transition-fast;
 
@@ -756,6 +759,11 @@ button i, a i, span i, div i {
             border-color: $donezo-primary !important;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
             transform: translateY(-2px);
+        }
+
+        // Checkbox/toggle shouldn't touch left border
+        .o_setting_left_pane {
+            padding-right: $donezo-spacing-md !important;
         }
 
         // Setting title
@@ -836,12 +844,19 @@ button i, a i, span i, div i {
             margin-bottom: $donezo-spacing-xs !important;
             border-radius: $donezo-radius-lg !important;
             border: none !important;
+            border-left: none !important; // Remove purple left border
             background: transparent !important;
             color: $donezo-text-secondary !important;
             font-weight: $donezo-font-weight-medium !important;
             transition: all $donezo-transition-fast;
             text-align: left !important;
             width: 100% !important;
+            position: relative !important;
+
+            // Remove any default left border or indicator
+            &::before {
+                display: none !important;
+            }
 
             // Icons in navigation
             i, .fa, [class*="fa-"] {
@@ -854,6 +869,7 @@ button i, a i, span i, div i {
             &:hover {
                 background-color: $donezo-bg-tertiary !important;
                 color: $donezo-text-primary !important;
+                border-left: none !important;
 
                 i, .fa, [class*="fa-"] {
                     color: $donezo-primary !important;
@@ -865,6 +881,8 @@ button i, a i, span i, div i {
                 background-color: $donezo-accent !important;
                 color: $donezo-primary !important;
                 font-weight: $donezo-font-weight-semibold !important;
+                border-left: 3px solid $donezo-primary !important; // Green left border for active
+                padding-left: calc(#{$donezo-spacing-md} - 3px) !important; // Compensate for border
 
                 i, .fa, [class*="fa-"] {
                     color: $donezo-primary !important;
@@ -979,8 +997,17 @@ button i, a i, span i, div i {
     .o_settings_container_main {
         display: grid !important;
         grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)) !important;
-        gap: $donezo-spacing-lg !important;
+        gap: $donezo-spacing-xl !important; // Increased gap so cards don't touch
         padding: $donezo-spacing-lg !important;
+    }
+
+    // Individual setting rows (for list layout)
+    .row.o_settings_container {
+        gap: $donezo-spacing-lg !important;
+
+        > [class*="col-"] {
+            margin-bottom: $donezo-spacing-lg !important;
+        }
     }
 }
 
