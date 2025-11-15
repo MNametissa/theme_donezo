@@ -29,6 +29,23 @@
         min-width: 0; // Prevent flex overflow
         overflow: hidden;
         background-color: $donezo-content-bg;
+        position: relative; // For mobile button positioning
+    }
+}
+
+// Fix mobile hamburger menu positioning - don't hide control panel buttons
+@media (max-width: 768px) {
+    // Mobile toggle should not interfere with control panel
+    .donezo-mobile-toggle {
+        position: fixed !important;
+        top: 16px !important;
+        left: 16px !important;
+        z-index: 999 !important; // Below sidebar overlay but above content
+    }
+
+    // Ensure control panel is accessible on mobile
+    .o_control_panel {
+        padding-left: 70px !important; // Make room for hamburger button
     }
 }
 

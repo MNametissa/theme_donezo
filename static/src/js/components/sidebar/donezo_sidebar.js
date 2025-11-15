@@ -8,17 +8,17 @@ import { session } from "@web/session";
 /**
  * Donezo Sidebar Component
  *
- * Left sidebar navigation component that replaces the default top navbar.
+ * White sidebar with nested menu support and user dropdown
  * Features:
- * - Collapsible sidebar
- * - Menu item rendering from Odoo menu service
- * - User profile section
- * - Mobile responsive with overlay
+ * - Nested/collapsible menus
+ * - User dropdown with logout/preferences
+ * - Download mobile app card
+ * - Clean white aesthetic matching reference design
  */
 
 export class DonezoSidebar extends Component {
     static template = "theme_donezo.Sidebar";
-    static props = ["*"]; // Allow any props (or no props)
+    static props = ["*"];
 
     setup() {
         this.menuService = useService("menu");
@@ -28,11 +28,14 @@ export class DonezoSidebar extends Component {
             collapsed: false,
             mobileOpen: false,
             activeMenuId: null,
+            expandedMenus: {}, // Track which parent menus are expanded
+            userDropdownOpen: false,
         });
 
         // Get current user info from session/user objects
         this.currentUser = user.userId || session.uid;
         this.userName = user.name || session.name || "User";
+        this.userEmail = session.email || user.email || "";
         this.userInitials = this.getUserInitials(this.userName);
     }
 
@@ -70,11 +73,39 @@ export class DonezoSidebar extends Component {
     }
 
     /**
-     * Get main menu items
+     * Get main menu items with children
      */
     get menuItems() {
         const menus = this.menuService.getMenuAsTree("root");
         return menus.childrenTree || [];
+    }
+
+    /**
+     * Check if menu has children
+     */
+    hasChildren(menu) {
+        return menu.children && menu.children.length > 0;
+    }
+
+    /**
+     * Toggle parent menu expansion
+     */
+    toggleMenuExpansion(menu) {
+        if (!this.hasChildren(menu)) {
+            // If no children, navigate directly
+            this.onMenuClick(menu);
+            return;
+        }
+
+        // Toggle expansion
+        this.state.expandedMenus[menu.id] = !this.state.expandedMenus[menu.id];
+    }
+
+    /**
+     * Check if menu is expanded
+     */
+    isMenuExpanded(menu) {
+        return !!this.state.expandedMenus[menu.id];
     }
 
     /**
@@ -111,12 +142,31 @@ export class DonezoSidebar extends Component {
      * Get menu icon class
      */
     getMenuIcon(menu) {
-        // Map common Odoo menu xmlids to icons
+        // Map common Odoo menu xmlids/names to icons
         const iconMap = {
+            // Dashboard
+            'dashboard': 'fa-th-large',
+            'board': 'fa-th-large',
+
             // CRM & Sales
             'crm': 'fa-handshake',
             'sale': 'fa-shopping-cart',
             'sales': 'fa-shopping-cart',
+
+            // Tasks & Calendar
+            'task': 'fa-check-square',
+            'tasks': 'fa-check-square',
+            'calendar': 'fa-calendar',
+
+            // Analytics
+            'analytic': 'fa-chart-bar',
+            'analytics': 'fa-chart-bar',
+            'report': 'fa-chart-line',
+
+            // Team & People
+            'team': 'fa-users',
+            'hr': 'fa-users',
+            'employees': 'fa-user-tie',
 
             // Invoicing & Accounting
             'account': 'fa-file-invoice-dollar',
@@ -132,15 +182,9 @@ export class DonezoSidebar extends Component {
             // Purchase
             'purchase': 'fa-shopping-basket',
 
-            // Project & Time Tracking
+            // Project
             'project': 'fa-project-diagram',
             'timesheet': 'fa-clock',
-
-            // HR
-            'hr': 'fa-users',
-            'employees': 'fa-user-tie',
-            'recruitment': 'fa-user-plus',
-            'attendance': 'fa-calendar-check',
 
             // Website & E-commerce
             'website': 'fa-globe',
@@ -148,7 +192,10 @@ export class DonezoSidebar extends Component {
 
             // Settings & Apps
             'settings': 'fa-cog',
+            'setting': 'fa-cog',
             'apps': 'fa-th',
+            'help': 'fa-question-circle',
+            'logout': 'fa-sign-out-alt',
 
             // Default
             'default': 'fa-circle',
@@ -167,26 +214,76 @@ export class DonezoSidebar extends Component {
     }
 
     /**
-     * Get menu badge (unread count, notifications, etc.)
+     * Get menu badge count (for tasks, notifications, etc.)
      */
     getMenuBadge(menu) {
-        // This can be extended to show notification counts
-        // For now, return null
+        // Check if this is the Tasks menu - show badge like in reference
+        const menuName = (menu.xmlid || menu.name || '').toLowerCase();
+
+        if (menuName.includes('task')) {
+            // Could fetch actual task count from service/ORM
+            // For now, return a placeholder that matches the reference design
+            return '68';
+        }
+
+        // Could be extended to show other notification counts
         return null;
+    }
+
+    /**
+     * Toggle user dropdown
+     */
+    toggleUserDropdown() {
+        this.state.userDropdownOpen = !this.state.userDropdownOpen;
+    }
+
+    /**
+     * Close user dropdown
+     */
+    closeUserDropdown() {
+        this.state.userDropdownOpen = false;
     }
 
     /**
      * Handle user profile click
      */
-    onUserClick() {
-        // Open user preferences/profile
+    onMyProfileClick() {
+        this.closeUserDropdown();
         this.actionService.doAction("base.action_res_users_my");
+    }
+
+    /**
+     * Handle preferences click
+     */
+    onPreferencesClick() {
+        this.closeUserDropdown();
+        this.actionService.doAction({
+            type: 'ir.actions.client',
+            tag: 'res_config_settings',
+        });
+    }
+
+    /**
+     * Handle settings click
+     */
+    onSettingsClick() {
+        this.closeUserDropdown();
+        this.actionService.doAction("base.action_res_config_settings");
     }
 
     /**
      * Logout user
      */
     onLogout() {
+        this.closeUserDropdown();
         window.location = "/web/session/logout?redirect=/web/login";
+    }
+
+    /**
+     * Download mobile app
+     */
+    onDownloadApp() {
+        // Placeholder - could link to app store or show QR code
+        console.log("Download mobile app clicked");
     }
 }

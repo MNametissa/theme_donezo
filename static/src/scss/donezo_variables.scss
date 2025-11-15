@@ -1,47 +1,50 @@
 // =============================================================================
 // Donezo Theme - Color Variables and Design Tokens
 // =============================================================================
+// DESIGN REFERENCE: White sidebar, minimal green accents, clean modern aesthetic
 
 // -----------------------------------------------------------------------------
-// Color Palette - Green Theme
+// Color Palette - Minimal Green with White Base
 // -----------------------------------------------------------------------------
 
-// Primary colors (Dark to Light Green)
-$donezo-primary-darkest: #0D2818;
-$donezo-primary-dark: #1B4332;
-$donezo-primary: #2D6A4F;
-$donezo-primary-medium: #40916C;
-$donezo-primary-light: #52B788;
+// Primary green (used sparingly - buttons, first metric card)
+$donezo-primary: #1E9B7E;
+$donezo-primary-dark: #187C65;
+$donezo-primary-light: #25B896;
+$donezo-primary-hover: #1A8A70;
 
-// Accent colors (Medium to Light Green)
-$donezo-accent: #74C69D;
-$donezo-accent-light: #95D5B2;
-$donezo-accent-lightest: #B7E4C7;
-$donezo-accent-pale: #D8F3DC;
+// Accent green (for highlights and subtle elements)
+$donezo-accent: #E8F7F3;
+$donezo-accent-medium: #C5EFE5;
+$donezo-accent-border: #9FE2D0;
 
-// Background colors
-$donezo-bg-cream: #F8F9FA;
-$donezo-bg-light: #E9ECEF;
-$donezo-bg-white: #FFFFFF;
+// Gradient for first metric card
+$donezo-gradient-start: #1E9B7E;
+$donezo-gradient-end: #15755E;
+
+// Background colors - WHITE BASED
+$donezo-bg-primary: #FFFFFF;
+$donezo-bg-secondary: #F8F9FA;
+$donezo-bg-tertiary: #F3F4F6;
 $donezo-bg-card: #FFFFFF;
 
-// Text colors
-$donezo-text-primary: #212529;
-$donezo-text-secondary: #495057;
-$donezo-text-muted: #6C757D;
-$donezo-text-light: #ADB5BD;
+// Text colors - Dark gray based
+$donezo-text-primary: #1F2937;
+$donezo-text-secondary: #6B7280;
+$donezo-text-muted: #9CA3AF;
+$donezo-text-light: #D1D5DB;
 $donezo-text-white: #FFFFFF;
 
 // Border colors
-$donezo-border-color: #DEE2E6;
-$donezo-border-light: #E9ECEF;
-$donezo-border-dark: #CED4DA;
+$donezo-border-color: #E5E7EB;
+$donezo-border-light: #F3F4F6;
+$donezo-border-dark: #D1D5DB;
 
 // Semantic colors
-$donezo-success: #52B788;
-$donezo-info: #0DCAF0;
-$donezo-warning: #FFC107;
-$donezo-danger: #DC3545;
+$donezo-success: #10B981;
+$donezo-info: #3B82F6;
+$donezo-warning: #F59E0B;
+$donezo-danger: #EF4444;
 
 // -----------------------------------------------------------------------------
 // Odoo Color Overrides
@@ -55,7 +58,7 @@ $o-brand-secondary: $donezo-accent !default;
 // Override component colors
 $primary: $donezo-primary;
 $success: $donezo-success;
-$body-bg: $donezo-bg-cream;
+$body-bg: $donezo-bg-secondary;
 $body-color: $donezo-text-primary;
 
 // -----------------------------------------------------------------------------
@@ -116,10 +119,10 @@ $donezo-radius-full: 9999px;
 
 // Card styles
 $donezo-card-radius: $donezo-radius-lg;
-$donezo-card-padding: $donezo-spacing-lg;
-$donezo-card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-$donezo-card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-$donezo-card-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$donezo-card-padding: $donezo-spacing-xl;
+$donezo-card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$donezo-card-shadow-hover: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+$donezo-card-shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 
 // Button styles
 $donezo-btn-radius: $donezo-radius-md;
@@ -131,22 +134,24 @@ $donezo-input-radius: $donezo-radius-md;
 $donezo-input-border-color: $donezo-border-color;
 $donezo-input-focus-border-color: $donezo-primary;
 
-// Sidebar dimensions
-$donezo-sidebar-width: 240px;
-$donezo-sidebar-width-collapsed: 64px;
-$donezo-sidebar-bg: $donezo-primary-dark;
-$donezo-sidebar-text: $donezo-text-white;
-$donezo-sidebar-item-hover-bg: rgba(255, 255, 255, 0.1);
-$donezo-sidebar-item-active-bg: $donezo-primary;
+// Sidebar dimensions - WHITE SIDEBAR LIKE REFERENCE
+$donezo-sidebar-width: 260px;
+$donezo-sidebar-width-collapsed: 72px;
+$donezo-sidebar-bg: $donezo-bg-primary;
+$donezo-sidebar-text: $donezo-text-secondary;
+$donezo-sidebar-text-active: $donezo-text-primary;
+$donezo-sidebar-item-hover-bg: $donezo-bg-tertiary;
+$donezo-sidebar-item-active-bg: $donezo-accent;
+$donezo-sidebar-border: $donezo-border-light;
 
 // Header/Navbar
-$donezo-navbar-height: 64px;
-$donezo-navbar-bg: $donezo-bg-white;
-$donezo-navbar-border: $donezo-border-color;
+$donezo-navbar-height: 72px;
+$donezo-navbar-bg: $donezo-bg-primary;
+$donezo-navbar-border: $donezo-border-light;
 
 // Content area
-$donezo-content-bg: $donezo-bg-cream;
-$donezo-content-padding: $donezo-spacing-xl;
+$donezo-content-bg: $donezo-bg-secondary;
+$donezo-content-padding: $donezo-spacing-2xl;
 
 // Transitions
 $donezo-transition-fast: 150ms ease-in-out;

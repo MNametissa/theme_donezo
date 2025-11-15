@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <!-- Donezo Sidebar Template -->
+    <!-- Donezo Sidebar Template - White sidebar with nested menus -->
     <t t-name="theme_donezo.Sidebar">
         <div class="donezo-sidebar" t-att-class="{ 'donezo-sidebar-collapsed': state.collapsed, 'donezo-sidebar-open': state.mobileOpen }">
 
@@ -11,7 +11,7 @@
                     <i class="fa fa-check-circle"/>
                 </div>
                 <span class="donezo-sidebar-logo-text">Donezo</span>
-                <button class="donezo-sidebar-toggle" t-on-click="toggleCollapse">
+                <button class="donezo-sidebar-toggle" t-on-click="toggleCollapse" title="Toggle sidebar">
                     <i class="fa fa-bars"/>
                 </button>
             </div>
@@ -21,13 +21,18 @@
 
                 <!-- Main Menu Section -->
                 <div class="donezo-sidebar-section">
-                    <div class="donezo-sidebar-section-title">Main Menu</div>
+                    <div class="donezo-sidebar-section-title">MENU</div>
                     <ul class="donezo-sidebar-menu">
                         <t t-foreach="menuItems" t-as="menu" t-key="menu.id">
                             <li>
+                                <!-- Parent Menu Item -->
                                 <a class="donezo-sidebar-item"
-                                   t-att-class="{ 'active': isMenuActive(menu) }"
-                                   t-on-click="() => this.onMenuClick(menu)">
+                                   t-att-class="{
+                                       'active': isMenuActive(menu),
+                                       'donezo-sidebar-item-parent': hasChildren(menu),
+                                       'expanded': isMenuExpanded(menu)
+                                   }"
+                                   t-on-click="() => this.toggleMenuExpansion(menu)">
                                     <span class="donezo-sidebar-item-icon">
                                         <i t-att-class="'fa ' + getMenuIcon(menu)"/>
                                     </span>
@@ -35,25 +40,103 @@
                                     <t t-if="getMenuBadge(menu)">
                                         <span class="donezo-sidebar-item-badge" t-esc="getMenuBadge(menu)"/>
                                     </t>
+                                    <t t-if="hasChildren(menu)">
+                                        <i class="donezo-sidebar-item-arrow fa fa-chevron-right"/>
+                                    </t>
                                 </a>
+
+                                <!-- Submenu (nested children) -->
+                                <t t-if="hasChildren(menu)">
+                                    <ul class="donezo-sidebar-submenu" t-att-class="{ 'expanded': isMenuExpanded(menu) }">
+                                        <t t-foreach="menu.children" t-as="submenu" t-key="submenu.id">
+                                            <li>
+                                                <a class="donezo-sidebar-item donezo-sidebar-subitem"
+                                                   t-att-class="{ 'active': isMenuActive(submenu) }"
+                                                   t-on-click="() => this.onMenuClick(submenu)">
+                                                    <span class="donezo-sidebar-item-text" t-esc="submenu.name"/>
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </t>
                             </li>
                         </t>
                     </ul>
                 </div>
 
+                <!-- General Section (Settings, Help) -->
+                <div class="donezo-sidebar-section">
+                    <div class="donezo-sidebar-section-title">GENERAL</div>
+                    <ul class="donezo-sidebar-menu">
+                        <li>
+                            <a class="donezo-sidebar-item" t-on-click="onSettingsClick">
+                                <span class="donezo-sidebar-item-icon">
+                                    <i class="fa fa-cog"/>
+                                </span>
+                                <span class="donezo-sidebar-item-text">Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="donezo-sidebar-item" href="https://www.odoo.com/documentation" target="_blank">
+                                <span class="donezo-sidebar-item-icon">
+                                    <i class="fa fa-question-circle"/>
+                                </span>
+                                <span class="donezo-sidebar-item-text">Help</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="donezo-sidebar-item danger" t-on-click="onLogout">
+                                <span class="donezo-sidebar-item-icon">
+                                    <i class="fa fa-sign-out-alt"/>
+                                </span>
+                                <span class="donezo-sidebar-item-text">Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
 
-            <!-- Sidebar Footer -->
+            <!-- Download Mobile App Card -->
+            <div class="donezo-download-app">
+                <div class="donezo-download-icon">
+                    <i class="fa fa-mobile-alt"/>
+                </div>
+                <div class="donezo-download-title">Download our Mobile App</div>
+                <div class="donezo-download-subtitle">Get it now on another way</div>
+                <button class="donezo-download-btn" t-on-click="onDownloadApp">
+                    Download
+                </button>
+            </div>
+
+            <!-- Sidebar Footer - User Menu -->
             <div class="donezo-sidebar-footer">
-                <div class="donezo-sidebar-user" t-on-click="onUserClick">
+                <div class="donezo-sidebar-user" t-att-class="{ 'open': state.userDropdownOpen }" t-on-click="toggleUserDropdown">
                     <div class="donezo-sidebar-user-avatar" t-esc="userInitials"/>
                     <div class="donezo-sidebar-user-info">
                         <div class="donezo-sidebar-user-name" t-esc="userName"/>
-                        <div class="donezo-sidebar-user-role">Administrator</div>
+                        <div class="donezo-sidebar-user-email" t-esc="userEmail"/>
                     </div>
                     <div class="donezo-sidebar-user-action">
-                        <i class="fa fa-ellipsis-v"/>
+                        <i class="fa fa-chevron-down"/>
                     </div>
+                </div>
+
+                <!-- User Dropdown Menu -->
+                <div class="donezo-user-dropdown" t-att-class="{ 'open': state.userDropdownOpen }">
+                    <a class="donezo-dropdown-item" t-on-click="onMyProfileClick">
+                        <i class="fa fa-user"/>
+                        <span>My Profile</span>
+                    </a>
+                    <a class="donezo-dropdown-item" t-on-click="onPreferencesClick">
+                        <i class="fa fa-sliders-h"/>
+                        <span>Preferences</span>
+                    </a>
+                    <div class="donezo-dropdown-divider"/>
+                    <a class="donezo-dropdown-item danger" t-on-click="onLogout">
+                        <i class="fa fa-sign-out-alt"/>
+                        <span>Logout</span>
+                    </a>
                 </div>
             </div>
 
