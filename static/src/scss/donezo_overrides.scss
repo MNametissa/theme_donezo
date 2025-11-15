@@ -749,13 +749,15 @@ button i, a i, span i, div i {
         background-color: $donezo-bg-primary !important;
         border: 1px solid $donezo-border-light !important;
         border-radius: $donezo-card-radius !important;
-        padding: $donezo-spacing-xl !important;
-        margin-bottom: $donezo-spacing-lg !important;
-        margin-right: $donezo-spacing-md !important;
+        padding: $donezo-spacing-lg !important; // Reduced from XL to LG
+        margin-bottom: $donezo-spacing-md !important;
+        margin-right: $donezo-spacing-lg !important; // Good spacing between cards
         box-shadow: $donezo-card-shadow !important;
         transition: all $donezo-transition-fast;
         display: flex !important;
         flex-direction: row !important; // Left to right layout
+        max-width: 450px !important; // Limit card width so more fit per row
+        flex: 0 1 auto !important; // Don't grow, can shrink
 
         &:hover {
             border-color: $donezo-primary !important;
@@ -767,7 +769,7 @@ button i, a i, span i, div i {
         .o_setting_left_pane {
             order: 1 !important; // Ensure it's first
             flex-shrink: 0 !important;
-            padding-right: $donezo-spacing-lg !important;
+            padding-right: $donezo-spacing-md !important;
             display: flex !important;
             align-items: flex-start !important;
             padding-top: 4px !important;
@@ -1018,21 +1020,19 @@ button i, a i, span i, div i {
         display: none !important;
     }
 
-    // Two-column grid for setting cards
-    .o_settings_container_main {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)) !important;
-        gap: $donezo-spacing-xl !important; // Increased gap so cards don't touch
+    // Single-line flexbox layout for setting cards
+    .o_settings_container_main,
+    .row.o_settings_container {
+        display: flex !important;
+        flex-wrap: wrap !important; // Allow wrapping if needed
+        gap: 0 !important; // Handled by card margins
         padding: $donezo-spacing-lg !important;
+        align-items: flex-start !important;
     }
 
-    // Individual setting rows (for list layout)
-    .row.o_settings_container {
-        gap: $donezo-spacing-lg !important;
-
-        > [class*="col-"] {
-            margin-bottom: $donezo-spacing-lg !important;
-        }
+    // Settings app blocks container
+    .app_settings_block {
+        display: inline-flex !important; // Allow multiple per row
     }
 }
 
