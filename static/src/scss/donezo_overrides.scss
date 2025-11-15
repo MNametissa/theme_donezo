@@ -1,0 +1,507 @@
+// =============================================================================
+// Donezo Theme - Odoo Native UI Overrides
+// =============================================================================
+// Override default Odoo styling to match Donezo white/green theme
+
+// -----------------------------------------------------------------------------
+// Global Overrides
+// -----------------------------------------------------------------------------
+
+// Override Odoo's default primary colors
+body {
+    --primary: #{$donezo-primary} !important;
+    --primary-rgb: 30, 155, 126 !important;
+}
+
+// Override Bootstrap primary
+.btn-primary {
+    background-color: $donezo-primary !important;
+    border-color: $donezo-primary !important;
+
+    &:hover, &:focus, &:active {
+        background-color: $donezo-primary-hover !important;
+        border-color: $donezo-primary-hover !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Search Panel / Filters Sidebar
+// -----------------------------------------------------------------------------
+
+.o_search_panel {
+    background-color: $donezo-bg-primary !important;
+    border-right: 1px solid $donezo-border-color !important;
+
+    .o_search_panel_section {
+        .o_search_panel_section_header {
+            background-color: transparent !important;
+            color: $donezo-text-primary !important;
+            font-weight: $donezo-font-weight-semibold !important;
+            padding: $donezo-spacing-md $donezo-spacing-lg !important;
+
+            i {
+                color: $donezo-primary !important;
+            }
+        }
+
+        .o_search_panel_category_value,
+        .o_search_panel_filter_value {
+            color: $donezo-text-secondary !important;
+            padding: $donezo-spacing-sm $donezo-spacing-lg !important;
+            border-radius: $donezo-radius-sm !important;
+            margin: 2px $donezo-spacing-sm !important;
+
+            &:hover {
+                background-color: $donezo-bg-tertiary !important;
+                color: $donezo-text-primary !important;
+            }
+
+            &.active, &.o_active {
+                background-color: $donezo-accent !important;
+                color: $donezo-primary !important;
+                font-weight: $donezo-font-weight-medium !important;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Control Panel (Top Bar)
+// -----------------------------------------------------------------------------
+
+.o_control_panel {
+    background-color: $donezo-bg-primary !important;
+    border-bottom: 1px solid $donezo-border-color !important;
+
+    .o_cp_top_right {
+        .o_cp_switch_buttons {
+            .btn {
+                background-color: transparent !important;
+                border: 1px solid $donezo-border-color !important;
+                color: $donezo-text-secondary !important;
+
+                &:hover {
+                    background-color: $donezo-bg-tertiary !important;
+                    color: $donezo-text-primary !important;
+                }
+
+                &.active {
+                    background-color: $donezo-primary !important;
+                    border-color: $donezo-primary !important;
+                    color: $donezo-text-white !important;
+                }
+            }
+        }
+    }
+
+    .o_searchview {
+        .o_searchview_input_container {
+            background-color: $donezo-bg-primary !important;
+            border: 1px solid $donezo-border-color !important;
+            border-radius: $donezo-radius-md !important;
+
+            &:focus-within {
+                border-color: $donezo-primary !important;
+                box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1) !important;
+            }
+
+            input {
+                background-color: transparent !important;
+                color: $donezo-text-primary !important;
+
+                &::placeholder {
+                    color: $donezo-text-muted !important;
+                }
+            }
+        }
+
+        .o_searchview_facet {
+            background-color: $donezo-accent !important;
+            border: 1px solid $donezo-accent-border !important;
+            color: $donezo-primary !important;
+            border-radius: $donezo-radius-sm !important;
+
+            .o_facet_remove {
+                color: $donezo-primary !important;
+
+                &:hover {
+                    color: $donezo-danger !important;
+                }
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Apps Page (Application Cards)
+// -----------------------------------------------------------------------------
+
+.o_app {
+    background-color: $donezo-bg-primary !important;
+    border: 1px solid $donezo-border-light !important;
+    border-radius: $donezo-card-radius !important;
+    box-shadow: $donezo-card-shadow !important;
+    transition: all $donezo-transition-fast !important;
+
+    &:hover {
+        box-shadow: $donezo-card-shadow-hover !important;
+        transform: translateY(-2px) !important;
+    }
+
+    .o_app_icon {
+        border-radius: $donezo-radius-lg !important;
+    }
+
+    .o_app_name {
+        color: $donezo-text-primary !important;
+        font-weight: $donezo-font-weight-semibold !important;
+    }
+
+    .o_app_desc {
+        color: $donezo-text-secondary !important;
+        font-size: $donezo-font-size-sm !important;
+    }
+
+    .o_app_action {
+        .btn {
+            border-radius: $donezo-radius-md !important;
+            font-weight: $donezo-font-weight-medium !important;
+
+            &.btn-primary {
+                background-color: $donezo-primary !important;
+                border-color: $donezo-primary !important;
+
+                &:hover {
+                    background-color: $donezo-primary-hover !important;
+                }
+            }
+
+            &.btn-secondary {
+                background-color: transparent !important;
+                border-color: $donezo-border-color !important;
+                color: $donezo-text-secondary !important;
+
+                &:hover {
+                    background-color: $donezo-bg-tertiary !important;
+                    color: $donezo-text-primary !important;
+                }
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Kanban View Cards
+// -----------------------------------------------------------------------------
+
+.o_kanban_record {
+    background-color: $donezo-bg-primary !important;
+    border: 1px solid $donezo-border-light !important;
+    border-radius: $donezo-card-radius !important;
+    box-shadow: $donezo-card-shadow !important;
+
+    &:hover {
+        box-shadow: $donezo-card-shadow-hover !important;
+    }
+}
+
+.o_kanban_group_title {
+    background-color: $donezo-bg-tertiary !important;
+    color: $donezo-text-primary !important;
+    font-weight: $donezo-font-weight-semibold !important;
+}
+
+// -----------------------------------------------------------------------------
+// List View (Table)
+// -----------------------------------------------------------------------------
+
+.o_list_table {
+    thead {
+        background-color: $donezo-bg-tertiary !important;
+
+        th {
+            color: $donezo-text-primary !important;
+            font-weight: $donezo-font-weight-semibold !important;
+            border-bottom: 2px solid $donezo-border-color !important;
+        }
+    }
+
+    tbody {
+        tr {
+            &:hover {
+                background-color: $donezo-bg-secondary !important;
+            }
+
+            &.o_selected_row {
+                background-color: $donezo-accent !important;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Form View
+// -----------------------------------------------------------------------------
+
+.o_form_view {
+    .o_form_sheet {
+        background-color: $donezo-bg-primary !important;
+        border-radius: $donezo-card-radius !important;
+        box-shadow: $donezo-card-shadow !important;
+    }
+
+    .o_form_label {
+        color: $donezo-text-secondary !important;
+        font-weight: $donezo-font-weight-medium !important;
+    }
+
+    .o_field_widget {
+        input, textarea, select {
+            background-color: $donezo-bg-primary !important;
+            border-color: $donezo-border-color !important;
+            color: $donezo-text-primary !important;
+
+            &:focus {
+                border-color: $donezo-primary !important;
+                box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1) !important;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Dropdowns
+// -----------------------------------------------------------------------------
+
+.dropdown-menu {
+    background-color: $donezo-bg-primary !important;
+    border: 1px solid $donezo-border-light !important;
+    border-radius: $donezo-radius-md !important;
+    box-shadow: $donezo-card-shadow-lg !important;
+
+    .dropdown-item {
+        color: $donezo-text-secondary !important;
+        border-radius: $donezo-radius-sm !important;
+
+        &:hover, &:focus {
+            background-color: $donezo-bg-tertiary !important;
+            color: $donezo-text-primary !important;
+        }
+
+        &.active {
+            background-color: $donezo-accent !important;
+            color: $donezo-primary !important;
+        }
+    }
+
+    .dropdown-divider {
+        border-color: $donezo-border-light !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Modals / Dialogs
+// -----------------------------------------------------------------------------
+
+.modal-content {
+    background-color: $donezo-bg-primary !important;
+    border: none !important;
+    border-radius: $donezo-radius-lg !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+
+    .modal-header {
+        background-color: transparent !important;
+        border-bottom: 1px solid $donezo-border-light !important;
+
+        .modal-title {
+            color: $donezo-text-primary !important;
+            font-weight: $donezo-font-weight-semibold !important;
+        }
+    }
+
+    .modal-footer {
+        background-color: transparent !important;
+        border-top: 1px solid $donezo-border-light !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tabs / Notebook
+// -----------------------------------------------------------------------------
+
+.nav-tabs {
+    border-bottom: 1px solid $donezo-border-color !important;
+
+    .nav-link {
+        color: $donezo-text-secondary !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+
+        &:hover {
+            color: $donezo-text-primary !important;
+            background-color: $donezo-bg-tertiary !important;
+            border-radius: $donezo-radius-sm $donezo-radius-sm 0 0 !important;
+        }
+
+        &.active {
+            color: $donezo-primary !important;
+            background-color: transparent !important;
+            border-bottom-color: $donezo-primary !important;
+            font-weight: $donezo-font-weight-semibold !important;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Badges / Tags
+// -----------------------------------------------------------------------------
+
+.badge {
+    background-color: $donezo-accent !important;
+    color: $donezo-primary !important;
+    border-radius: $donezo-radius-sm !important;
+    font-weight: $donezo-font-weight-semibold !important;
+
+    &.badge-success {
+        background-color: rgba($donezo-success, 0.1) !important;
+        color: $donezo-success !important;
+    }
+
+    &.badge-danger {
+        background-color: rgba($donezo-danger, 0.1) !important;
+        color: $donezo-danger !important;
+    }
+
+    &.badge-warning {
+        background-color: rgba($donezo-warning, 0.1) !important;
+        color: darken($donezo-warning, 15%) !important;
+    }
+
+    &.badge-info {
+        background-color: rgba($donezo-info, 0.1) !important;
+        color: $donezo-info !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Pagination
+// -----------------------------------------------------------------------------
+
+.pagination {
+    .page-link {
+        background-color: $donezo-bg-primary !important;
+        border-color: $donezo-border-color !important;
+        color: $donezo-text-secondary !important;
+        border-radius: $donezo-radius-sm !important;
+        margin: 0 2px !important;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+            color: $donezo-text-primary !important;
+        }
+    }
+
+    .page-item.active .page-link {
+        background-color: $donezo-primary !important;
+        border-color: $donezo-primary !important;
+        color: $donezo-text-white !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Status Bar
+// -----------------------------------------------------------------------------
+
+.o_statusbar_status {
+    .o_arrow_button {
+        background-color: $donezo-bg-tertiary !important;
+        color: $donezo-text-secondary !important;
+        border-color: $donezo-border-color !important;
+
+        &.btn-primary {
+            background-color: $donezo-primary !important;
+            color: $donezo-text-white !important;
+        }
+
+        &:hover {
+            background-color: $donezo-bg-secondary !important;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Chatter / Activities
+// -----------------------------------------------------------------------------
+
+.o_chatter {
+    background-color: $donezo-bg-secondary !important;
+    border-radius: $donezo-card-radius !important;
+
+    .o_chatter_topbar {
+        background-color: $donezo-bg-primary !important;
+        border-bottom: 1px solid $donezo-border-color !important;
+    }
+
+    .o_mail_thread {
+        .o_thread_message {
+            background-color: $donezo-bg-primary !important;
+            border-radius: $donezo-radius-md !important;
+            border: 1px solid $donezo-border-light !important;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tree View Expander Icons
+// -----------------------------------------------------------------------------
+
+.o_list_table {
+    .o_list_record_selector {
+        .form-check-input {
+            &:checked {
+                background-color: $donezo-primary !important;
+                border-color: $donezo-primary !important;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Global Icon Colors
+// -----------------------------------------------------------------------------
+
+i.fa, i.oi, .fa, .oi {
+    &.text-primary {
+        color: $donezo-primary !important;
+    }
+
+    &.text-success {
+        color: $donezo-success !important;
+    }
+
+    &.text-danger {
+        color: $donezo-danger !important;
+    }
+
+    &.text-warning {
+        color: $donezo-warning !important;
+    }
+
+    &.text-info {
+        color: $donezo-info !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Ensure FontAwesome Icons Are Visible
+// -----------------------------------------------------------------------------
+
+.fa, .fa-solid, .fa-regular, .fa-light, .fa-thin, .fa-duotone, .fa-brands {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome" !important;
+    font-weight: 900;
+    display: inline-block;
+    font-style: normal;
+    font-variant: normal;
+    text-rendering: auto;
+    line-height: 1;
+}

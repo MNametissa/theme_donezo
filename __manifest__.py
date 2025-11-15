@@ -34,6 +34,7 @@
             'theme_donezo/static/src/scss/donezo_components.scss',
             'theme_donezo/static/src/scss/donezo_widgets.scss',
             'theme_donezo/static/src/scss/donezo_views.scss',
+            'theme_donezo/static/src/scss/donezo_overrides.scss',  # Override native Odoo UI
 
             # JavaScript - Core components
             'theme_donezo/static/src/js/donezo_webclient.js',
