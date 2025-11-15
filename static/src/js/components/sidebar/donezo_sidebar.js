@@ -88,16 +88,10 @@ export class DonezoSidebar extends Component {
     }
 
     /**
-     * Toggle parent menu expansion
+     * Toggle parent menu expansion (called by arrow click only)
      */
     toggleMenuExpansion(menu) {
-        if (!this.hasChildren(menu)) {
-            // If no children, navigate directly
-            this.onMenuClick(menu);
-            return;
-        }
-
-        // Toggle expansion
+        // Simply toggle expansion state
         this.state.expandedMenus[menu.id] = !this.state.expandedMenus[menu.id];
     }
 

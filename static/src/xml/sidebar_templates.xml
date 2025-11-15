@@ -32,7 +32,7 @@
                                        'donezo-sidebar-item-parent': hasChildren(menu),
                                        'expanded': isMenuExpanded(menu)
                                    }"
-                                   t-on-click="() => this.toggleMenuExpansion(menu)">
+                                   t-on-click="() => this.onMenuClick(menu)">
                                     <span class="donezo-sidebar-item-icon">
                                         <i t-att-class="'fa ' + getMenuIcon(menu)"/>
                                     </span>
@@ -41,7 +41,8 @@
                                         <span class="donezo-sidebar-item-badge" t-esc="getMenuBadge(menu)"/>
                                     </t>
                                     <t t-if="hasChildren(menu)">
-                                        <i class="donezo-sidebar-item-arrow fa fa-chevron-right"/>
+                                        <i class="donezo-sidebar-item-arrow fa fa-chevron-right"
+                                           t-on-click.stop="() => this.toggleMenuExpansion(menu)"/>
                                     </t>
                                 </a>
 
@@ -71,7 +72,7 @@
                         <li>
                             <a class="donezo-sidebar-item" t-on-click="onSettingsClick">
                                 <span class="donezo-sidebar-item-icon">
-                                    <i class="fa fa-cog"/>
+                                    <i class="fa fa-gear"/>
                                 </span>
                                 <span class="donezo-sidebar-item-text">Settings</span>
                             </a>
@@ -79,7 +80,7 @@
                         <li>
                             <a class="donezo-sidebar-item" href="https://www.odoo.com/documentation" target="_blank">
                                 <span class="donezo-sidebar-item-icon">
-                                    <i class="fa fa-question-circle"/>
+                                    <i class="fa fa-circle-question"/>
                                 </span>
                                 <span class="donezo-sidebar-item-text">Help</span>
                             </a>
@@ -87,7 +88,7 @@
                         <li>
                             <a class="donezo-sidebar-item danger" t-on-click="onLogout">
                                 <span class="donezo-sidebar-item-icon">
-                                    <i class="fa fa-sign-out-alt"/>
+                                    <i class="fa fa-right-from-bracket"/>
                                 </span>
                                 <span class="donezo-sidebar-item-text">Logout</span>
                             </a>
@@ -117,12 +118,12 @@
                         <span>My Profile</span>
                     </a>
                     <a class="donezo-dropdown-item" t-on-click="onPreferencesClick">
-                        <i class="fa fa-sliders-h"/>
+                        <i class="fa fa-sliders"/>
                         <span>Preferences</span>
                     </a>
                     <div class="donezo-dropdown-divider"/>
                     <a class="donezo-dropdown-item danger" t-on-click="onLogout">
-                        <i class="fa fa-sign-out-alt"/>
+                        <i class="fa fa-right-from-bracket"/>
                         <span>Logout</span>
                     </a>
                 </div>
