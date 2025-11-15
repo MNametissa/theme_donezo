@@ -136,12 +136,22 @@ body {
 // Apps Page (Application Cards)
 // -----------------------------------------------------------------------------
 
+// Hide empty app cards
+.o_apps {
+    .o_app {
+        &:empty, &:not(:has(.o_app_name)) {
+            display: none !important;
+        }
+    }
+}
+
 .o_app {
     background-color: $donezo-bg-primary !important;
     border: 1px solid $donezo-border-light !important;
     border-radius: $donezo-card-radius !important;
     box-shadow: $donezo-card-shadow !important;
     transition: all $donezo-transition-fast !important;
+    min-height: 200px !important;
 
     &:hover {
         box-shadow: $donezo-card-shadow-hover !important;
@@ -150,29 +160,59 @@ body {
 
     .o_app_icon {
         border-radius: $donezo-radius-lg !important;
+        width: 64px !important;
+        height: 64px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto $donezo-spacing-md !important;
+        background: linear-gradient(135deg, $donezo-primary, $donezo-primary-light) !important;
+
+        // Hide default img/icon and use FontAwesome instead
+        img {
+            display: none !important;
+        }
+
+        // Add FontAwesome icon
+        &::before {
+            font-family: "Font Awesome 6 Free", "FontAwesome" !important;
+            font-weight: 900 !important;
+            font-size: 32px !important;
+            color: $donezo-text-white !important;
+            content: '\f1b2' !important; // Default cube icon
+            display: block !important;
+        }
     }
 
     .o_app_name {
         color: $donezo-text-primary !important;
         font-weight: $donezo-font-weight-semibold !important;
+        font-size: $donezo-font-size-base !important;
+        margin-bottom: $donezo-spacing-xs !important;
     }
 
     .o_app_desc {
         color: $donezo-text-secondary !important;
         font-size: $donezo-font-size-sm !important;
+        line-height: $donezo-line-height-normal !important;
     }
 
     .o_app_action {
+        margin-top: $donezo-spacing-md !important;
+
         .btn {
             border-radius: $donezo-radius-md !important;
             font-weight: $donezo-font-weight-medium !important;
+            padding: $donezo-spacing-sm $donezo-spacing-lg !important;
 
             &.btn-primary {
                 background-color: $donezo-primary !important;
                 border-color: $donezo-primary !important;
+                color: $donezo-text-white !important;
 
                 &:hover {
                     background-color: $donezo-primary-hover !important;
+                    border-color: $donezo-primary-hover !important;
                 }
             }
 
@@ -184,10 +224,58 @@ body {
                 &:hover {
                     background-color: $donezo-bg-tertiary !important;
                     color: $donezo-text-primary !important;
+                    border-color: $donezo-border-dark !important;
                 }
             }
         }
     }
+}
+
+// Specific app icon overrides based on app technical name
+.o_app[data-menu-xmlid*="sale"] .o_app_icon::before {
+    content: '\f07a' !important; // shopping-cart
+}
+
+.o_app[data-menu-xmlid*="crm"] .o_app_icon::before {
+    content: '\f2b5' !important; // handshake
+}
+
+.o_app[data-menu-xmlid*="project"] .o_app_icon::before {
+    content: '\f542' !important; // project-diagram
+}
+
+.o_app[data-menu-xmlid*="mrp"] .o_app_icon::before,
+.o_app[data-menu-xmlid*="manufacturing"] .o_app_icon::before {
+    content: '\f013' !important; // cogs
+}
+
+.o_app[data-menu-xmlid*="stock"] .o_app_icon::before,
+.o_app[data-menu-xmlid*="inventory"] .o_app_icon::before {
+    content: '\f494' !important; // warehouse
+}
+
+.o_app[data-menu-xmlid*="purchase"] .o_app_icon::before {
+    content: '\f291' !important; // shopping-basket
+}
+
+.o_app[data-menu-xmlid*="account"] .o_app_icon::before {
+    content: '\f53d' !important; // file-invoice-dollar
+}
+
+.o_app[data-menu-xmlid*="website"] .o_app_icon::before {
+    content: '\f57d' !important; // globe
+}
+
+.o_app[data-menu-xmlid*="calendar"] .o_app_icon::before {
+    content: '\f133' !important; // calendar
+}
+
+.o_app[data-menu-xmlid*="hr"] .o_app_icon::before {
+    content: '\f0c0' !important; // users
+}
+
+.o_app[data-menu-xmlid*="setting"] .o_app_icon::before {
+    content: '\f013' !important; // cog
 }
 
 // -----------------------------------------------------------------------------
