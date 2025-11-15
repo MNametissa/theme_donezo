@@ -24,6 +24,22 @@ body {
     }
 }
 
+// Hide all Odoo branding globally
+.o_footer_copyright,
+.o_powered_by,
+a[href*="odoo.com"]:not(.o_menu_brand),
+[class*="powered_by"],
+small:has(a[href*="odoo.com"]),
+.o_main_navbar .o_menu_brand,
+.o_web_client .o_menu_brand {
+    display: none !important;
+}
+
+// Hide "Manage Databases" link on login page
+a[href="/web/database/manager"] {
+    display: none !important;
+}
+
 // -----------------------------------------------------------------------------
 // Search Panel / Filters Sidebar
 // -----------------------------------------------------------------------------
@@ -895,6 +911,8 @@ button i, a i, span i, div i {
             }
         }
     }
+
+    // Additional login page Odoo branding removal (already handled globally above)
 
     // "Don't have an account?" section
     .text-center {

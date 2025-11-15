@@ -50,10 +50,14 @@ $donezo-danger: #EF4444;
 // Odoo Color Overrides
 // -----------------------------------------------------------------------------
 
-// Override Odoo primary brand color
+// Override Odoo primary brand color (replaces default purple #71639e)
 $o-brand-primary: $donezo-primary !default;
 $o-brand-odoo: $donezo-primary !default;
 $o-brand-secondary: $donezo-accent !default;
+$o-enterprise-color: $donezo-primary !default;  // Replace purple enterprise color
+$o-enterprise-action-color: $donezo-primary !default;
+$o-community-color: $donezo-primary !default;
+$o-action: $donezo-primary !default;
 
 // Override component colors
 $primary: $donezo-primary;

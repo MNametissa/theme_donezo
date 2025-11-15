@@ -90,6 +90,11 @@ export class DonezoSidebar extends Component {
             // Don't show the parent menu as its own child
             if (child.id === menu.id) return false;
 
+            // Don't show child if it has the same action as parent
+            if (child.actionID && menu.actionID && child.actionID === menu.actionID) {
+                return false;
+            }
+
             // Optionally filter out Configuration items (uncomment if needed)
             // const childName = (child.name || '').toLowerCase();
             // if (childName.includes('configuration')) return false;
