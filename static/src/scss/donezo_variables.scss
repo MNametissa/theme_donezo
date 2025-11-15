@@ -1,0 +1,195 @@
+// =============================================================================
+// Donezo Theme - Color Variables and Design Tokens
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Color Palette - Green Theme
+// -----------------------------------------------------------------------------
+
+// Primary colors (Dark to Light Green)
+$donezo-primary-darkest: #0D2818;
+$donezo-primary-dark: #1B4332;
+$donezo-primary: #2D6A4F;
+$donezo-primary-medium: #40916C;
+$donezo-primary-light: #52B788;
+
+// Accent colors (Medium to Light Green)
+$donezo-accent: #74C69D;
+$donezo-accent-light: #95D5B2;
+$donezo-accent-lightest: #B7E4C7;
+$donezo-accent-pale: #D8F3DC;
+
+// Background colors
+$donezo-bg-cream: #F8F9FA;
+$donezo-bg-light: #E9ECEF;
+$donezo-bg-white: #FFFFFF;
+$donezo-bg-card: #FFFFFF;
+
+// Text colors
+$donezo-text-primary: #212529;
+$donezo-text-secondary: #495057;
+$donezo-text-muted: #6C757D;
+$donezo-text-light: #ADB5BD;
+$donezo-text-white: #FFFFFF;
+
+// Border colors
+$donezo-border-color: #DEE2E6;
+$donezo-border-light: #E9ECEF;
+$donezo-border-dark: #CED4DA;
+
+// Semantic colors
+$donezo-success: #52B788;
+$donezo-info: #0DCAF0;
+$donezo-warning: #FFC107;
+$donezo-danger: #DC3545;
+
+// -----------------------------------------------------------------------------
+// Odoo Color Overrides
+// -----------------------------------------------------------------------------
+
+// Override Odoo primary brand color
+$o-brand-primary: $donezo-primary !default;
+$o-brand-odoo: $donezo-primary !default;
+$o-brand-secondary: $donezo-accent !default;
+
+// Override component colors
+$primary: $donezo-primary;
+$success: $donezo-success;
+$body-bg: $donezo-bg-cream;
+$body-color: $donezo-text-primary;
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+
+// Font families
+$donezo-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+                          "Oxygen", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif;
+$donezo-font-family-headings: $donezo-font-family-base;
+$donezo-font-family-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono",
+                          Consolas, "Courier New", monospace;
+
+// Font sizes
+$donezo-font-size-xs: 0.75rem;    // 12px
+$donezo-font-size-sm: 0.875rem;   // 14px
+$donezo-font-size-base: 1rem;     // 16px
+$donezo-font-size-lg: 1.125rem;   // 18px
+$donezo-font-size-xl: 1.25rem;    // 20px
+$donezo-font-size-2xl: 1.5rem;    // 24px
+$donezo-font-size-3xl: 1.875rem;  // 30px
+$donezo-font-size-4xl: 2.25rem;   // 36px
+
+// Font weights
+$donezo-font-weight-light: 300;
+$donezo-font-weight-normal: 400;
+$donezo-font-weight-medium: 500;
+$donezo-font-weight-semibold: 600;
+$donezo-font-weight-bold: 700;
+
+// Line heights
+$donezo-line-height-tight: 1.25;
+$donezo-line-height-normal: 1.5;
+$donezo-line-height-relaxed: 1.75;
+
+// -----------------------------------------------------------------------------
+// Spacing
+// -----------------------------------------------------------------------------
+
+$donezo-spacing-xs: 0.25rem;   // 4px
+$donezo-spacing-sm: 0.5rem;    // 8px
+$donezo-spacing-md: 1rem;      // 16px
+$donezo-spacing-lg: 1.5rem;    // 24px
+$donezo-spacing-xl: 2rem;      // 32px
+$donezo-spacing-2xl: 3rem;     // 48px
+$donezo-spacing-3xl: 4rem;     // 64px
+
+// -----------------------------------------------------------------------------
+// Design Tokens
+// -----------------------------------------------------------------------------
+
+// Border radius
+$donezo-radius-sm: 6px;
+$donezo-radius-md: 8px;
+$donezo-radius-lg: 12px;
+$donezo-radius-xl: 16px;
+$donezo-radius-full: 9999px;
+
+// Card styles
+$donezo-card-radius: $donezo-radius-lg;
+$donezo-card-padding: $donezo-spacing-lg;
+$donezo-card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+$donezo-card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$donezo-card-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+// Button styles
+$donezo-btn-radius: $donezo-radius-md;
+$donezo-btn-padding-y: 0.5rem;
+$donezo-btn-padding-x: 1rem;
+
+// Input styles
+$donezo-input-radius: $donezo-radius-md;
+$donezo-input-border-color: $donezo-border-color;
+$donezo-input-focus-border-color: $donezo-primary;
+
+// Sidebar dimensions
+$donezo-sidebar-width: 240px;
+$donezo-sidebar-width-collapsed: 64px;
+$donezo-sidebar-bg: $donezo-primary-dark;
+$donezo-sidebar-text: $donezo-text-white;
+$donezo-sidebar-item-hover-bg: rgba(255, 255, 255, 0.1);
+$donezo-sidebar-item-active-bg: $donezo-primary;
+
+// Header/Navbar
+$donezo-navbar-height: 64px;
+$donezo-navbar-bg: $donezo-bg-white;
+$donezo-navbar-border: $donezo-border-color;
+
+// Content area
+$donezo-content-bg: $donezo-bg-cream;
+$donezo-content-padding: $donezo-spacing-xl;
+
+// Transitions
+$donezo-transition-fast: 150ms ease-in-out;
+$donezo-transition-base: 200ms ease-in-out;
+$donezo-transition-slow: 300ms ease-in-out;
+
+// Z-index layers
+$donezo-z-sidebar: 1000;
+$donezo-z-navbar: 900;
+$donezo-z-dropdown: 1050;
+$donezo-z-modal: 1100;
+$donezo-z-tooltip: 1200;
+
+// -----------------------------------------------------------------------------
+// Widget Specific Colors
+// -----------------------------------------------------------------------------
+
+// Metric card colors
+$donezo-metric-positive: $donezo-success;
+$donezo-metric-negative: $donezo-danger;
+$donezo-metric-neutral: $donezo-text-muted;
+
+// Chart colors
+$donezo-chart-colors: (
+    $donezo-primary,
+    $donezo-accent,
+    $donezo-primary-light,
+    $donezo-accent-light,
+    $donezo-primary-medium,
+    $donezo-success,
+    $donezo-info,
+    $donezo-warning
+);
+
+// Progress colors
+$donezo-progress-bg: $donezo-bg-light;
+$donezo-progress-bar: $donezo-primary;
+
+// Avatar colors
+$donezo-avatar-bg: $donezo-accent-light;
+$donezo-avatar-text: $donezo-text-primary;
+
+// Tag/Badge colors
+$donezo-tag-bg: $donezo-accent-pale;
+$donezo-tag-text: $donezo-primary;
+$donezo-tag-radius: $donezo-radius-sm;

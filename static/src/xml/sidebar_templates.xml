@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Donezo Sidebar Template -->
+    <t t-name="theme_donezo.Sidebar">
+        <div class="donezo-sidebar" t-att-class="{ 'donezo-sidebar-collapsed': state.collapsed, 'donezo-sidebar-open': state.mobileOpen }">
+
+            <!-- Sidebar Header -->
+            <div class="donezo-sidebar-header">
+                <div class="donezo-sidebar-logo">
+                    <i class="fa fa-check-circle"/>
+                </div>
+                <span class="donezo-sidebar-logo-text">Donezo</span>
+                <button class="donezo-sidebar-toggle" t-on-click="toggleCollapse">
+                    <i class="fa fa-bars"/>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <div class="donezo-sidebar-nav">
+
+                <!-- Main Menu Section -->
+                <div class="donezo-sidebar-section">
+                    <div class="donezo-sidebar-section-title">Main Menu</div>
+                    <ul class="donezo-sidebar-menu">
+                        <t t-foreach="menuItems" t-as="menu" t-key="menu.id">
+                            <li>
+                                <a class="donezo-sidebar-item"
+                                   t-att-class="{ 'active': isMenuActive(menu) }"
+                                   t-on-click="() => this.onMenuClick(menu)">
+                                    <span class="donezo-sidebar-item-icon">
+                                        <i t-att-class="'fa ' + getMenuIcon(menu)"/>
+                                    </span>
+                                    <span class="donezo-sidebar-item-text" t-esc="menu.name"/>
+                                    <t t-if="getMenuBadge(menu)">
+                                        <span class="donezo-sidebar-item-badge" t-esc="getMenuBadge(menu)"/>
+                                    </t>
+                                </a>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="donezo-sidebar-footer">
+                <div class="donezo-sidebar-user" t-on-click="onUserClick">
+                    <div class="donezo-sidebar-user-avatar" t-esc="userInitials"/>
+                    <div class="donezo-sidebar-user-info">
+                        <div class="donezo-sidebar-user-name" t-esc="userName"/>
+                        <div class="donezo-sidebar-user-role">Administrator</div>
+                    </div>
+                    <div class="donezo-sidebar-user-action">
+                        <i class="fa fa-ellipsis-v"/>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mobile Overlay -->
+        <div class="donezo-sidebar-overlay"
+             t-att-class="{ 'active': state.mobileOpen }"
+             t-on-click="closeMobile"/>
+
+        <!-- Mobile Toggle Button -->
+        <button class="donezo-mobile-toggle" t-on-click="toggleMobile">
+            <i class="fa fa-bars"/>
+        </button>
+    </t>
+
+</templates>

@@ -1,0 +1,499 @@
+// =============================================================================
+// Donezo Theme - Dashboard Widget Styles
+// =============================================================================
+// Styles for custom dashboard widgets
+
+@import 'donezo_variables';
+
+// -----------------------------------------------------------------------------
+// Base Widget Container
+// -----------------------------------------------------------------------------
+
+.donezo-widget {
+    background-color: $donezo-bg-card;
+    border-radius: $donezo-card-radius;
+    padding: $donezo-card-padding;
+    box-shadow: $donezo-card-shadow;
+    transition: all $donezo-transition-base;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        box-shadow: $donezo-card-shadow-hover;
+    }
+
+    .donezo-widget-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $donezo-spacing-lg;
+
+        .donezo-widget-title {
+            font-size: $donezo-font-size-base;
+            font-weight: $donezo-font-weight-semibold;
+            color: $donezo-text-primary;
+            margin: 0;
+        }
+
+        .donezo-widget-actions {
+            display: flex;
+            gap: $donezo-spacing-sm;
+
+            button {
+                background: none;
+                border: none;
+                color: $donezo-text-muted;
+                cursor: pointer;
+                padding: $donezo-spacing-xs;
+                border-radius: $donezo-radius-sm;
+                transition: all $donezo-transition-fast;
+
+                &:hover {
+                    background-color: $donezo-bg-light;
+                    color: $donezo-text-primary;
+                }
+            }
+        }
+    }
+
+    .donezo-widget-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Metric Card Widget
+// -----------------------------------------------------------------------------
+
+.donezo-metric-card {
+    .donezo-metric-value {
+        font-size: $donezo-font-size-4xl;
+        font-weight: $donezo-font-weight-bold;
+        color: $donezo-text-primary;
+        margin-bottom: $donezo-spacing-sm;
+        line-height: $donezo-line-height-tight;
+    }
+
+    .donezo-metric-label {
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-secondary;
+        margin-bottom: $donezo-spacing-md;
+    }
+
+    .donezo-metric-change {
+        display: inline-flex;
+        align-items: center;
+        gap: $donezo-spacing-xs;
+        font-size: $donezo-font-size-sm;
+        font-weight: $donezo-font-weight-medium;
+        padding: 4px 8px;
+        border-radius: $donezo-radius-sm;
+
+        &.positive {
+            background-color: rgba($donezo-success, 0.1);
+            color: $donezo-success;
+        }
+
+        &.negative {
+            background-color: rgba($donezo-danger, 0.1);
+            color: $donezo-danger;
+        }
+
+        &.neutral {
+            background-color: $donezo-bg-light;
+            color: $donezo-text-muted;
+        }
+
+        i {
+            font-size: $donezo-font-size-xs;
+        }
+    }
+
+    .donezo-metric-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: $donezo-radius-lg;
+        background-color: rgba($donezo-primary, 0.1);
+        color: $donezo-primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: $donezo-spacing-md;
+
+        i {
+            font-size: $donezo-font-size-2xl;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Analytics Chart Widget
+// -----------------------------------------------------------------------------
+
+.donezo-analytics-chart {
+    .donezo-chart-container {
+        position: relative;
+        height: 250px;
+        margin-top: $donezo-spacing-md;
+
+        canvas {
+            max-height: 100%;
+        }
+    }
+
+    .donezo-chart-legend {
+        display: flex;
+        gap: $donezo-spacing-lg;
+        margin-top: $donezo-spacing-md;
+        flex-wrap: wrap;
+
+        .donezo-legend-item {
+            display: flex;
+            align-items: center;
+            gap: $donezo-spacing-sm;
+            font-size: $donezo-font-size-xs;
+            color: $donezo-text-secondary;
+
+            .donezo-legend-color {
+                width: 12px;
+                height: 12px;
+                border-radius: $donezo-radius-sm;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Team List Widget
+// -----------------------------------------------------------------------------
+
+.donezo-team-list {
+    .donezo-team-member {
+        display: flex;
+        align-items: center;
+        gap: $donezo-spacing-md;
+        padding: $donezo-spacing-sm;
+        border-radius: $donezo-radius-md;
+        transition: background-color $donezo-transition-fast;
+
+        &:hover {
+            background-color: $donezo-bg-light;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: $donezo-spacing-sm;
+        }
+
+        .donezo-member-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: $donezo-radius-full;
+            background-color: $donezo-avatar-bg;
+            color: $donezo-avatar-text;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: $donezo-font-weight-semibold;
+            font-size: $donezo-font-size-sm;
+            flex-shrink: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: $donezo-radius-full;
+                object-fit: cover;
+            }
+        }
+
+        .donezo-member-info {
+            flex: 1;
+            min-width: 0;
+
+            .donezo-member-name {
+                font-size: $donezo-font-size-sm;
+                font-weight: $donezo-font-weight-medium;
+                color: $donezo-text-primary;
+                margin-bottom: 2px;
+            }
+
+            .donezo-member-role {
+                font-size: $donezo-font-size-xs;
+                color: $donezo-text-muted;
+            }
+        }
+
+        .donezo-member-status {
+            width: 8px;
+            height: 8px;
+            border-radius: $donezo-radius-full;
+            flex-shrink: 0;
+
+            &.online {
+                background-color: $donezo-success;
+            }
+
+            &.offline {
+                background-color: $donezo-text-light;
+            }
+
+            &.busy {
+                background-color: $donezo-danger;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Progress Donut Widget
+// -----------------------------------------------------------------------------
+
+.donezo-progress-donut {
+    text-align: center;
+
+    .donezo-donut-container {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin: $donezo-spacing-lg auto;
+
+        canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .donezo-donut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+
+            .donezo-donut-value {
+                font-size: $donezo-font-size-3xl;
+                font-weight: $donezo-font-weight-bold;
+                color: $donezo-text-primary;
+                line-height: 1;
+            }
+
+            .donezo-donut-label {
+                font-size: $donezo-font-size-xs;
+                color: $donezo-text-muted;
+                margin-top: $donezo-spacing-xs;
+            }
+        }
+    }
+
+    .donezo-donut-footer {
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-secondary;
+        margin-top: $donezo-spacing-md;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Time Tracker Widget
+// -----------------------------------------------------------------------------
+
+.donezo-time-tracker {
+    text-align: center;
+
+    .donezo-timer-display {
+        font-size: $donezo-font-size-4xl;
+        font-weight: $donezo-font-weight-bold;
+        color: $donezo-primary;
+        font-family: $donezo-font-family-mono;
+        margin: $donezo-spacing-xl 0;
+        letter-spacing: 0.05em;
+    }
+
+    .donezo-timer-controls {
+        display: flex;
+        gap: $donezo-spacing-sm;
+        justify-content: center;
+        margin-top: $donezo-spacing-lg;
+
+        button {
+            min-width: 80px;
+        }
+    }
+
+    .donezo-timer-task {
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-secondary;
+        margin-bottom: $donezo-spacing-md;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Project List Widget
+// -----------------------------------------------------------------------------
+
+.donezo-project-list {
+    .donezo-project-item {
+        padding: $donezo-spacing-md;
+        border-radius: $donezo-radius-md;
+        border: 1px solid $donezo-border-light;
+        transition: all $donezo-transition-fast;
+        cursor: pointer;
+
+        &:not(:last-child) {
+            margin-bottom: $donezo-spacing-sm;
+        }
+
+        &:hover {
+            border-color: $donezo-primary;
+            background-color: rgba($donezo-primary, 0.02);
+        }
+
+        .donezo-project-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: $donezo-spacing-sm;
+
+            .donezo-project-name {
+                font-size: $donezo-font-size-sm;
+                font-weight: $donezo-font-weight-semibold;
+                color: $donezo-text-primary;
+            }
+
+            .donezo-project-status {
+                font-size: $donezo-font-size-xs;
+                padding: 2px 8px;
+                border-radius: $donezo-radius-sm;
+                font-weight: $donezo-font-weight-medium;
+
+                &.active {
+                    background-color: rgba($donezo-success, 0.1);
+                    color: $donezo-success;
+                }
+
+                &.pending {
+                    background-color: rgba($donezo-warning, 0.1);
+                    color: darken($donezo-warning, 15%);
+                }
+
+                &.completed {
+                    background-color: rgba($donezo-primary, 0.1);
+                    color: $donezo-primary;
+                }
+            }
+        }
+
+        .donezo-project-progress {
+            margin-top: $donezo-spacing-sm;
+
+            .progress {
+                height: 6px;
+                margin-bottom: $donezo-spacing-xs;
+            }
+
+            .donezo-project-stats {
+                display: flex;
+                justify-content: space-between;
+                font-size: $donezo-font-size-xs;
+                color: $donezo-text-muted;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Reminder Card Widget
+// -----------------------------------------------------------------------------
+
+.donezo-reminder-card {
+    .donezo-reminder-item {
+        display: flex;
+        gap: $donezo-spacing-md;
+        padding: $donezo-spacing-md;
+        border-radius: $donezo-radius-md;
+        border-left: 3px solid $donezo-primary;
+        background-color: $donezo-bg-light;
+        transition: background-color $donezo-transition-fast;
+
+        &:not(:last-child) {
+            margin-bottom: $donezo-spacing-md;
+        }
+
+        &:hover {
+            background-color: darken($donezo-bg-light, 2%);
+        }
+
+        .donezo-reminder-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: $donezo-radius-md;
+            background-color: rgba($donezo-primary, 0.1);
+            color: $donezo-primary;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            i {
+                font-size: $donezo-font-size-lg;
+            }
+        }
+
+        .donezo-reminder-content {
+            flex: 1;
+
+            .donezo-reminder-title {
+                font-size: $donezo-font-size-sm;
+                font-weight: $donezo-font-weight-semibold;
+                color: $donezo-text-primary;
+                margin-bottom: 4px;
+            }
+
+            .donezo-reminder-time {
+                font-size: $donezo-font-size-xs;
+                color: $donezo-text-muted;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// QR Download Card Widget
+// -----------------------------------------------------------------------------
+
+.donezo-qr-download {
+    text-align: center;
+
+    .donezo-qr-code {
+        width: 200px;
+        height: 200px;
+        margin: $donezo-spacing-lg auto;
+        padding: $donezo-spacing-md;
+        background-color: $donezo-bg-white;
+        border-radius: $donezo-radius-md;
+        border: 2px solid $donezo-border-light;
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .donezo-qr-description {
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-secondary;
+        margin-top: $donezo-spacing-md;
+    }
+
+    .donezo-qr-stores {
+        display: flex;
+        gap: $donezo-spacing-sm;
+        justify-content: center;
+        margin-top: $donezo-spacing-lg;
+
+        button {
+            flex: 1;
+            max-width: 140px;
+        }
+    }
+}

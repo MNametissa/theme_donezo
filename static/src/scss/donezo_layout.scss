@@ -1,0 +1,271 @@
+// =============================================================================
+// Donezo Theme - Layout Styles
+// =============================================================================
+// Main layout transformation for sidebar-based navigation
+
+@import 'donezo_variables';
+
+// -----------------------------------------------------------------------------
+// WebClient Layout - Transform to Sidebar Layout
+// -----------------------------------------------------------------------------
+
+.o_web_client {
+    // Change flex direction from column to row for sidebar layout
+    display: flex !important;
+    flex-direction: row !important;
+    height: 100vh;
+    overflow: hidden;
+    background-color: $donezo-content-bg;
+
+    // Hide default navbar (we'll replace with sidebar)
+    .o_navbar {
+        display: none !important;
+    }
+
+    // Main content area (everything except sidebar)
+    .o_action_manager {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0; // Prevent flex overflow
+        overflow: hidden;
+        background-color: $donezo-content-bg;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Content Area
+// -----------------------------------------------------------------------------
+
+.o_content {
+    flex: 1;
+    overflow: auto;
+    padding: $donezo-content-padding;
+    background-color: $donezo-content-bg;
+
+    // Smooth scrolling
+    scroll-behavior: smooth;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $donezo-border-color;
+        border-radius: $donezo-radius-full;
+
+        &:hover {
+            background: $donezo-border-dark;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Control Panel Adjustments
+// -----------------------------------------------------------------------------
+
+.o_control_panel {
+    background-color: transparent;
+    border-bottom: 1px solid $donezo-border-color;
+    padding: $donezo-spacing-lg $donezo-content-padding;
+    margin: 0;
+
+    .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+
+        .breadcrumb-item {
+            color: $donezo-text-secondary;
+            font-size: $donezo-font-size-sm;
+            font-weight: $donezo-font-weight-medium;
+
+            &.active {
+                color: $donezo-text-primary;
+                font-weight: $donezo-font-weight-semibold;
+            }
+
+            a {
+                color: $donezo-primary;
+                text-decoration: none;
+                transition: color $donezo-transition-fast;
+
+                &:hover {
+                    color: $donezo-primary-light;
+                }
+            }
+        }
+    }
+
+    .o_cp_buttons {
+        .btn {
+            border-radius: $donezo-btn-radius;
+            font-weight: $donezo-font-weight-medium;
+            transition: all $donezo-transition-fast;
+
+            &.btn-primary {
+                background-color: $donezo-primary;
+                border-color: $donezo-primary;
+                color: $donezo-text-white;
+
+                &:hover {
+                    background-color: $donezo-primary-medium;
+                    border-color: $donezo-primary-medium;
+                    transform: translateY(-1px);
+                    box-shadow: 0 2px 4px rgba($donezo-primary, 0.3);
+                }
+            }
+
+            &.btn-secondary {
+                background-color: $donezo-bg-white;
+                border-color: $donezo-border-color;
+                color: $donezo-text-primary;
+
+                &:hover {
+                    background-color: $donezo-bg-light;
+                    border-color: $donezo-border-dark;
+                }
+            }
+        }
+    }
+
+    .o_cp_searchview {
+        .o_searchview_input_container {
+            border-radius: $donezo-input-radius;
+            border-color: $donezo-input-border-color;
+            transition: border-color $donezo-transition-fast;
+
+            &:focus-within {
+                border-color: $donezo-input-focus-border-color;
+                box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1);
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Action Manager Views
+// -----------------------------------------------------------------------------
+
+.o_action_manager {
+    .o_kanban_view,
+    .o_list_view,
+    .o_form_view {
+        background-color: transparent;
+    }
+
+    // View container
+    .o_view_controller {
+        padding: 0;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Utility Classes
+// -----------------------------------------------------------------------------
+
+// Card container for main content areas
+.donezo-card {
+    background-color: $donezo-bg-card;
+    border-radius: $donezo-card-radius;
+    padding: $donezo-card-padding;
+    box-shadow: $donezo-card-shadow;
+    transition: box-shadow $donezo-transition-base;
+
+    &:hover {
+        box-shadow: $donezo-card-shadow-hover;
+    }
+
+    &.donezo-card-lg {
+        padding: $donezo-spacing-xl;
+    }
+
+    &.donezo-card-sm {
+        padding: $donezo-spacing-md;
+    }
+}
+
+// Grid system for dashboard
+.donezo-grid {
+    display: grid;
+    gap: $donezo-spacing-lg;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    &.donezo-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    &.donezo-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    &.donezo-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 1200px) {
+        &.donezo-grid-4 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        &,
+        &.donezo-grid-2,
+        &.donezo-grid-3,
+        &.donezo-grid-4 {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+// Flex utilities
+.donezo-flex {
+    display: flex;
+    gap: $donezo-spacing-md;
+
+    &.donezo-flex-between {
+        justify-content: space-between;
+    }
+
+    &.donezo-flex-center {
+        align-items: center;
+    }
+
+    &.donezo-flex-column {
+        flex-direction: column;
+    }
+}
+
+// Text utilities
+.donezo-text-primary {
+    color: $donezo-text-primary;
+}
+
+.donezo-text-secondary {
+    color: $donezo-text-secondary;
+}
+
+.donezo-text-muted {
+    color: $donezo-text-muted;
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Adjustments
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+    .o_content {
+        padding: $donezo-spacing-md;
+    }
+
+    .o_control_panel {
+        padding: $donezo-spacing-md;
+    }
+}

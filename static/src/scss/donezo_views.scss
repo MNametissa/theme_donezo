@@ -1,0 +1,470 @@
+// =============================================================================
+// Donezo Theme - View Styles
+// =============================================================================
+// Styling for Odoo standard views (kanban, list, form, etc.)
+
+@import 'donezo_variables';
+
+// -----------------------------------------------------------------------------
+// Kanban View
+// -----------------------------------------------------------------------------
+
+.o_kanban_view {
+    background-color: transparent;
+
+    .o_kanban_record {
+        background-color: $donezo-bg-card;
+        border-radius: $donezo-card-radius;
+        border: 1px solid $donezo-border-light;
+        box-shadow: $donezo-card-shadow;
+        padding: $donezo-spacing-lg;
+        margin-bottom: $donezo-spacing-md;
+        transition: all $donezo-transition-base;
+
+        &:hover {
+            box-shadow: $donezo-card-shadow-hover;
+            transform: translateY(-2px);
+            border-color: $donezo-primary;
+        }
+
+        .o_kanban_record_title {
+            font-size: $donezo-font-size-base;
+            font-weight: $donezo-font-weight-semibold;
+            color: $donezo-text-primary;
+            margin-bottom: $donezo-spacing-sm;
+        }
+
+        .o_kanban_record_body {
+            font-size: $donezo-font-size-sm;
+            color: $donezo-text-secondary;
+            line-height: $donezo-line-height-relaxed;
+        }
+
+        .o_kanban_record_bottom {
+            margin-top: $donezo-spacing-md;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .o_kanban_group {
+        background-color: $donezo-bg-light;
+        border-radius: $donezo-radius-lg;
+        padding: $donezo-spacing-md;
+
+        .o_kanban_header {
+            background-color: transparent;
+            border-bottom: 2px solid $donezo-border-color;
+            padding-bottom: $donezo-spacing-md;
+            margin-bottom: $donezo-spacing-md;
+
+            .o_kanban_header_title {
+                font-size: $donezo-font-size-base;
+                font-weight: $donezo-font-weight-semibold;
+                color: $donezo-text-primary;
+
+                .o_column_title {
+                    color: $donezo-text-primary;
+                }
+
+                .o_column_unfold {
+                    color: $donezo-text-muted;
+                }
+            }
+        }
+    }
+
+    // Kanban dropdown menu
+    .o_kanban_config {
+        .dropdown-menu {
+            border-radius: $donezo-radius-md;
+            box-shadow: $donezo-card-shadow-lg;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// List View
+// -----------------------------------------------------------------------------
+
+.o_list_view {
+    background-color: transparent;
+
+    .o_list_table {
+        background-color: $donezo-bg-card;
+        border-radius: $donezo-card-radius;
+        border: 1px solid $donezo-border-light;
+        box-shadow: $donezo-card-shadow;
+        overflow: hidden;
+
+        thead {
+            background-color: $donezo-bg-light;
+            border-bottom: 2px solid $donezo-border-color;
+
+            th {
+                padding: $donezo-spacing-md $donezo-spacing-lg;
+                font-size: $donezo-font-size-sm;
+                font-weight: $donezo-font-weight-semibold;
+                color: $donezo-text-primary;
+                border: none;
+                text-transform: uppercase;
+                letter-spacing: 0.025em;
+
+                &.o_column_sortable {
+                    cursor: pointer;
+                    transition: background-color $donezo-transition-fast;
+
+                    &:hover {
+                        background-color: darken($donezo-bg-light, 3%);
+                    }
+                }
+
+                .o_list_button {
+                    color: $donezo-primary;
+                    font-weight: $donezo-font-weight-semibold;
+
+                    &:hover {
+                        color: $donezo-primary-medium;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid $donezo-border-light;
+                transition: background-color $donezo-transition-fast;
+
+                &:hover {
+                    background-color: rgba($donezo-primary, 0.02);
+                }
+
+                &.o_data_row {
+                    &.o_selected_row {
+                        background-color: rgba($donezo-primary, 0.05);
+                    }
+                }
+
+                td {
+                    padding: $donezo-spacing-md $donezo-spacing-lg;
+                    font-size: $donezo-font-size-sm;
+                    color: $donezo-text-primary;
+                    border: none;
+
+                    &.o_list_record_selector {
+                        padding-left: $donezo-spacing-lg;
+                    }
+
+                    .o_field_widget {
+                        &.o_field_many2one {
+                            a {
+                                color: $donezo-primary;
+                                text-decoration: none;
+
+                                &:hover {
+                                    color: $donezo-primary-medium;
+                                    text-decoration: underline;
+                                }
+                            }
+                        }
+
+                        &.o_field_badge {
+                            .badge {
+                                border-radius: $donezo-tag-radius;
+                            }
+                        }
+                    }
+                }
+            }
+
+            tr:last-child {
+                border-bottom: none;
+            }
+        }
+    }
+
+    // Pagination
+    .o_pager {
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-secondary;
+
+        .o_pager_value,
+        .o_pager_limit {
+            color: $donezo-text-primary;
+            font-weight: $donezo-font-weight-medium;
+        }
+
+        button {
+            border-radius: $donezo-radius-sm;
+            transition: background-color $donezo-transition-fast;
+
+            &:hover:not(:disabled) {
+                background-color: $donezo-bg-light;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Form View
+// -----------------------------------------------------------------------------
+
+.o_form_view {
+    background-color: transparent;
+
+    .o_form_sheet_bg {
+        background-color: transparent;
+        padding: 0;
+
+        .o_form_sheet {
+            background-color: $donezo-bg-card;
+            border-radius: $donezo-card-radius;
+            box-shadow: $donezo-card-shadow;
+            padding: $donezo-spacing-2xl;
+            border: 1px solid $donezo-border-light;
+
+            .o_form_statusbar {
+                border-bottom: 1px solid $donezo-border-light;
+                margin: -#{$donezo-spacing-2xl} -#{$donezo-spacing-2xl} $donezo-spacing-xl;
+                padding: $donezo-spacing-md $donezo-spacing-2xl;
+                background-color: $donezo-bg-light;
+                border-radius: $donezo-card-radius $donezo-card-radius 0 0;
+
+                .o_statusbar_status {
+                    .o_arrow_button {
+                        color: $donezo-text-secondary;
+                        font-weight: $donezo-font-weight-medium;
+                        border-color: $donezo-border-color;
+
+                        &.btn-primary {
+                            background-color: $donezo-primary;
+                            border-color: $donezo-primary;
+                            color: $donezo-text-white;
+                        }
+
+                        &.disabled {
+                            background-color: $donezo-bg-light;
+                            color: $donezo-text-muted;
+                        }
+                    }
+                }
+            }
+
+            .oe_title {
+                .o_field_widget {
+                    font-size: $donezo-font-size-3xl;
+                    font-weight: $donezo-font-weight-bold;
+                    color: $donezo-text-primary;
+                }
+
+                .o_field_widget[name="name"] {
+                    margin-bottom: $donezo-spacing-sm;
+                }
+            }
+
+            .o_group {
+                margin-bottom: $donezo-spacing-lg;
+
+                .o_form_label {
+                    font-size: $donezo-font-size-sm;
+                    font-weight: $donezo-font-weight-medium;
+                    color: $donezo-text-secondary;
+                    margin-bottom: $donezo-spacing-xs;
+                }
+
+                .o_field_widget {
+                    font-size: $donezo-font-size-sm;
+                    color: $donezo-text-primary;
+                }
+            }
+
+            .o_notebook {
+                margin-top: $donezo-spacing-xl;
+
+                .nav-tabs {
+                    border-bottom: 2px solid $donezo-border-color;
+
+                    .nav-link {
+                        color: $donezo-text-secondary;
+                        font-weight: $donezo-font-weight-medium;
+                        font-size: $donezo-font-size-sm;
+                        border: none;
+                        border-bottom: 2px solid transparent;
+                        margin-bottom: -2px;
+                        padding: $donezo-spacing-md $donezo-spacing-lg;
+                        transition: all $donezo-transition-fast;
+
+                        &:hover {
+                            color: $donezo-primary;
+                            border-bottom-color: $donezo-primary-light;
+                        }
+
+                        &.active {
+                            color: $donezo-primary;
+                            border-bottom-color: $donezo-primary;
+                            background-color: transparent;
+                        }
+                    }
+                }
+
+                .tab-content {
+                    padding-top: $donezo-spacing-lg;
+                }
+            }
+        }
+    }
+
+    // Chatter styling
+    .o_form_sheet_bg + .oe_chatter {
+        margin-top: $donezo-spacing-xl;
+        background-color: $donezo-bg-card;
+        border-radius: $donezo-card-radius;
+        box-shadow: $donezo-card-shadow;
+        border: 1px solid $donezo-border-light;
+        padding: $donezo-spacing-xl;
+
+        .o_chatter_header {
+            border-bottom: 1px solid $donezo-border-light;
+            padding-bottom: $donezo-spacing-md;
+            margin-bottom: $donezo-spacing-lg;
+
+            button {
+                border-radius: $donezo-btn-radius;
+                font-weight: $donezo-font-weight-medium;
+            }
+        }
+
+        .o_mail_thread {
+            .o_thread_message {
+                border-radius: $donezo-radius-md;
+                padding: $donezo-spacing-md;
+
+                &:hover {
+                    background-color: $donezo-bg-light;
+                }
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Search View
+// -----------------------------------------------------------------------------
+
+.o_searchview {
+    .o_searchview_input_container {
+        border-radius: $donezo-input-radius;
+        border: 1px solid $donezo-input-border-color;
+        background-color: $donezo-bg-white;
+        transition: all $donezo-transition-fast;
+
+        &:focus-within {
+            border-color: $donezo-input-focus-border-color;
+            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1);
+        }
+
+        .o_searchview_input {
+            font-size: $donezo-font-size-sm;
+            color: $donezo-text-primary;
+
+            &::placeholder {
+                color: $donezo-text-light;
+            }
+        }
+
+        .o_searchview_facet {
+            background-color: $donezo-tag-bg;
+            color: $donezo-tag-text;
+            border-radius: $donezo-tag-radius;
+            padding: 4px 8px;
+            font-size: $donezo-font-size-xs;
+            font-weight: $donezo-font-weight-medium;
+
+            .o_facet_remove {
+                color: $donezo-primary;
+
+                &:hover {
+                    color: $donezo-primary-dark;
+                }
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Calendar View
+// -----------------------------------------------------------------------------
+
+.o_calendar_view {
+    .fc {
+        .fc-toolbar {
+            .fc-button {
+                border-radius: $donezo-btn-radius;
+                font-weight: $donezo-font-weight-medium;
+                border-color: $donezo-border-color;
+                transition: all $donezo-transition-fast;
+
+                &.fc-button-primary {
+                    background-color: $donezo-primary;
+                    border-color: $donezo-primary;
+
+                    &:hover:not(:disabled) {
+                        background-color: $donezo-primary-medium;
+                    }
+                }
+
+                &:not(.fc-button-primary) {
+                    background-color: $donezo-bg-white;
+                    color: $donezo-text-primary;
+
+                    &:hover:not(:disabled) {
+                        background-color: $donezo-bg-light;
+                    }
+                }
+            }
+        }
+
+        .fc-daygrid-day,
+        .fc-timegrid-slot {
+            &:hover {
+                background-color: rgba($donezo-primary, 0.02);
+            }
+        }
+
+        .fc-event {
+            border-radius: $donezo-radius-sm;
+            border-color: $donezo-primary;
+            background-color: $donezo-primary;
+            font-size: $donezo-font-size-xs;
+            font-weight: $donezo-font-weight-medium;
+
+            &:hover {
+                background-color: $donezo-primary-medium;
+            }
+        }
+
+        .fc-col-header-cell {
+            font-weight: $donezo-font-weight-semibold;
+            color: $donezo-text-primary;
+        }
+
+        .fc-daygrid-day-number {
+            color: $donezo-text-primary;
+            font-weight: $donezo-font-weight-medium;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Graph/Pivot Views
+// -----------------------------------------------------------------------------
+
+.o_graph_view,
+.o_pivot_view {
+    background-color: $donezo-bg-card;
+    border-radius: $donezo-card-radius;
+    box-shadow: $donezo-card-shadow;
+    padding: $donezo-spacing-xl;
+    border: 1px solid $donezo-border-light;
+}

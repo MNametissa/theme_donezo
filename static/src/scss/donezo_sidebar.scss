@@ -1,0 +1,351 @@
+// =============================================================================
+// Donezo Theme - Sidebar Styles
+// =============================================================================
+// Left sidebar navigation component
+
+@import 'donezo_variables';
+
+// -----------------------------------------------------------------------------
+// Sidebar Container
+// -----------------------------------------------------------------------------
+
+.donezo-sidebar {
+    width: $donezo-sidebar-width;
+    height: 100vh;
+    background-color: $donezo-sidebar-bg;
+    color: $donezo-sidebar-text;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    z-index: $donezo-z-sidebar;
+    transition: width $donezo-transition-base;
+    position: relative;
+
+    // Collapsed state
+    &.donezo-sidebar-collapsed {
+        width: $donezo-sidebar-width-collapsed;
+
+        .donezo-sidebar-logo-text,
+        .donezo-sidebar-item-text,
+        .donezo-sidebar-section-title {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .donezo-sidebar-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar Header
+// -----------------------------------------------------------------------------
+
+.donezo-sidebar-header {
+    padding: $donezo-spacing-lg;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: $donezo-spacing-md;
+    min-height: $donezo-navbar-height;
+
+    .donezo-sidebar-logo {
+        width: 32px;
+        height: 32px;
+        background-color: $donezo-accent;
+        border-radius: $donezo-radius-md;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        i {
+            color: $donezo-primary-dark;
+            font-size: $donezo-font-size-xl;
+        }
+    }
+
+    .donezo-sidebar-logo-text {
+        font-size: $donezo-font-size-lg;
+        font-weight: $donezo-font-weight-bold;
+        color: $donezo-text-white;
+        white-space: nowrap;
+        transition: opacity $donezo-transition-base, width $donezo-transition-base;
+    }
+
+    .donezo-sidebar-toggle {
+        margin-left: auto;
+        background: none;
+        border: none;
+        color: $donezo-text-white;
+        cursor: pointer;
+        padding: $donezo-spacing-xs;
+        border-radius: $donezo-radius-sm;
+        transition: background-color $donezo-transition-fast;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        i {
+            font-size: $donezo-font-size-lg;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar Navigation
+// -----------------------------------------------------------------------------
+
+.donezo-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: $donezo-spacing-md 0;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: $donezo-radius-full;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    }
+}
+
+.donezo-sidebar-section {
+    margin-bottom: $donezo-spacing-lg;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.donezo-sidebar-section-title {
+    padding: $donezo-spacing-sm $donezo-spacing-lg;
+    font-size: $donezo-font-size-xs;
+    font-weight: $donezo-font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: $donezo-spacing-xs;
+    white-space: nowrap;
+    transition: opacity $donezo-transition-base;
+}
+
+.donezo-sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.donezo-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: $donezo-spacing-md;
+    padding: $donezo-spacing-sm $donezo-spacing-lg;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: $donezo-font-size-sm;
+    font-weight: $donezo-font-weight-medium;
+    cursor: pointer;
+    transition: all $donezo-transition-fast;
+    border-left: 3px solid transparent;
+    white-space: nowrap;
+
+    .donezo-sidebar-item-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        i {
+            font-size: $donezo-font-size-lg;
+        }
+    }
+
+    .donezo-sidebar-item-text {
+        flex: 1;
+        transition: opacity $donezo-transition-base, width $donezo-transition-base;
+    }
+
+    .donezo-sidebar-item-badge {
+        background-color: $donezo-accent;
+        color: $donezo-primary-dark;
+        font-size: $donezo-font-size-xs;
+        font-weight: $donezo-font-weight-bold;
+        padding: 2px 8px;
+        border-radius: $donezo-radius-full;
+        min-width: 20px;
+        text-align: center;
+    }
+
+    &:hover {
+        background-color: $donezo-sidebar-item-hover-bg;
+        color: $donezo-text-white;
+    }
+
+    &.active {
+        background-color: $donezo-sidebar-item-active-bg;
+        border-left-color: $donezo-accent;
+        color: $donezo-text-white;
+
+        .donezo-sidebar-item-icon i {
+            color: $donezo-accent;
+        }
+    }
+
+    // Submenu items
+    &.donezo-sidebar-subitem {
+        padding-left: calc(#{$donezo-spacing-lg} + 20px + #{$donezo-spacing-md});
+        font-size: $donezo-font-size-xs;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar Footer
+// -----------------------------------------------------------------------------
+
+.donezo-sidebar-footer {
+    padding: $donezo-spacing-lg;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .donezo-sidebar-user {
+        display: flex;
+        align-items: center;
+        gap: $donezo-spacing-md;
+        padding: $donezo-spacing-sm;
+        border-radius: $donezo-radius-md;
+        cursor: pointer;
+        transition: background-color $donezo-transition-fast;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .donezo-sidebar-user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: $donezo-radius-full;
+            background-color: $donezo-accent;
+            color: $donezo-primary-dark;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: $donezo-font-weight-bold;
+            font-size: $donezo-font-size-sm;
+            flex-shrink: 0;
+        }
+
+        .donezo-sidebar-user-info {
+            flex: 1;
+            min-width: 0;
+
+            .donezo-sidebar-user-name {
+                font-size: $donezo-font-size-sm;
+                font-weight: $donezo-font-weight-semibold;
+                color: $donezo-text-white;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .donezo-sidebar-user-role {
+                font-size: $donezo-font-size-xs;
+                color: rgba(255, 255, 255, 0.6);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .donezo-sidebar-user-action {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: $donezo-font-size-lg;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Behavior
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+    .donezo-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: $donezo-z-sidebar + 100;
+        transform: translateX(-100%);
+        transition: transform $donezo-transition-base;
+
+        &.donezo-sidebar-open {
+            transform: translateX(0);
+        }
+    }
+
+    // Mobile overlay
+    .donezo-sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: $donezo-z-sidebar + 50;
+
+        &.active {
+            display: block;
+        }
+    }
+
+    // Mobile toggle button (in navbar area)
+    .donezo-mobile-toggle {
+        position: fixed;
+        top: $donezo-spacing-md;
+        left: $donezo-spacing-md;
+        z-index: $donezo-z-sidebar - 1;
+        background-color: $donezo-primary;
+        color: $donezo-text-white;
+        border: none;
+        border-radius: $donezo-radius-md;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: $donezo-card-shadow;
+
+        &:hover {
+            background-color: $donezo-primary-medium;
+        }
+
+        i {
+            font-size: $donezo-font-size-xl;
+        }
+    }
+}
+
+@media (min-width: 769px) {
+    .donezo-sidebar-overlay,
+    .donezo-mobile-toggle {
+        display: none !important;
+    }
+}

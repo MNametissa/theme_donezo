@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Metric Card Widget Template -->
+    <t t-name="theme_donezo.MetricCard">
+        <div class="donezo-widget donezo-metric-card">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <t t-if="props.icon">
+                    <div class="donezo-metric-icon">
+                        <i t-att-class="'fa ' + props.icon"/>
+                    </div>
+                </t>
+                <div class="donezo-metric-value" t-esc="props.value"/>
+                <div class="donezo-metric-label" t-esc="props.title"/>
+                <t t-if="props.change">
+                    <div class="donezo-metric-change" t-att-class="changeType">
+                        <i t-att-class="'fa ' + changeIcon"/>
+                        <span t-esc="formattedChange"/>
+                        <t t-if="props.changeLabel">
+                            <span t-esc="props.changeLabel"/>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- Analytics Chart Widget Template -->
+    <t t-name="theme_donezo.AnalyticsChart">
+        <div class="donezo-widget donezo-analytics-chart">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <div class="donezo-chart-container">
+                    <canvas t-ref="chart"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Team List Widget Template -->
+    <t t-name="theme_donezo.TeamList">
+        <div class="donezo-widget donezo-team-list">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <t t-foreach="teamMembers" t-as="member" t-key="member.id">
+                    <div class="donezo-team-member">
+                        <div class="donezo-member-avatar">
+                            <t t-if="member.avatar">
+                                <img t-att-src="member.avatar" t-att-alt="member.name"/>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="member.initials"/>
+                            </t>
+                        </div>
+                        <div class="donezo-member-info">
+                            <div class="donezo-member-name" t-esc="member.name"/>
+                            <div class="donezo-member-role" t-esc="member.role"/>
+                        </div>
+                        <div t-att-class="getStatusClass(member.status)"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- Progress Donut Widget Template -->
+    <t t-name="theme_donezo.ProgressDonut">
+        <div class="donezo-widget donezo-progress-donut">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <div class="donezo-donut-container">
+                    <canvas t-ref="donutChart"/>
+                    <div class="donezo-donut-center">
+                        <div class="donezo-donut-value" t-esc="props.percentage + '%'"/>
+                        <t t-if="props.label">
+                            <div class="donezo-donut-label" t-esc="props.label"/>
+                        </t>
+                    </div>
+                </div>
+                <t t-if="props.label">
+                    <div class="donezo-donut-footer" t-esc="props.label"/>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- Time Tracker Widget Template -->
+    <t t-name="theme_donezo.TimeTracker">
+        <div class="donezo-widget donezo-time-tracker">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <t t-if="props.task">
+                    <div class="donezo-timer-task" t-esc="props.task"/>
+                </t>
+                <div class="donezo-timer-display" t-esc="formattedTime"/>
+                <div class="donezo-timer-controls">
+                    <button class="btn btn-primary" t-on-click="startTimer" t-att-disabled="state.isRunning">
+                        <i class="fa fa-play"/> Start
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="stopTimer" t-att-disabled="!state.isRunning">
+                        <i class="fa fa-pause"/> Stop
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="resetTimer">
+                        <i class="fa fa-redo"/> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Project List Widget Template -->
+    <t t-name="theme_donezo.ProjectList">
+        <div class="donezo-widget donezo-project-list">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <t t-foreach="projectItems" t-as="project" t-key="project.id">
+                    <div class="donezo-project-item">
+                        <div class="donezo-project-header">
+                            <span class="donezo-project-name" t-esc="project.name"/>
+                            <span t-att-class="getStatusClass(project.status)" t-esc="getStatusLabel(project.status)"/>
+                        </div>
+                        <div class="donezo-project-progress">
+                            <div class="progress">
+                                <div class="progress-bar" t-att-style="'width: ' + project.progress + '%'"/>
+                            </div>
+                            <div class="donezo-project-stats">
+                                <span t-esc="project.tasksCompleted + '/' + project.totalTasks + ' tasks'"/>
+                                <span t-esc="project.progress + '%'"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- Reminder Card Widget Template -->
+    <t t-name="theme_donezo.ReminderCard">
+        <div class="donezo-widget donezo-reminder-card">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <t t-foreach="reminderItems" t-as="reminder" t-key="reminder.id">
+                    <div class="donezo-reminder-item">
+                        <div class="donezo-reminder-icon">
+                            <i t-att-class="'fa ' + reminder.icon"/>
+                        </div>
+                        <div class="donezo-reminder-content">
+                            <div class="donezo-reminder-title" t-esc="reminder.title"/>
+                            <div class="donezo-reminder-time" t-esc="reminder.time"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- QR Download Card Widget Template -->
+    <t t-name="theme_donezo.QRDownloadCard">
+        <div class="donezo-widget donezo-qr-download">
+            <div class="donezo-widget-header">
+                <h3 class="donezo-widget-title" t-esc="props.title"/>
+            </div>
+            <div class="donezo-widget-body">
+                <div class="donezo-qr-code">
+                    <img t-att-src="qrCodeUrl" alt="QR Code"/>
+                </div>
+                <div class="donezo-qr-description">
+                    <t t-if="props.description">
+                        <span t-esc="props.description"/>
+                    </t>
+                    <t t-else="">
+                        Scan to download the mobile app
+                    </t>
+                </div>
+                <div class="donezo-qr-stores">
+                    <button class="btn btn-secondary btn-sm" t-on-click="onAppStoreClick">
+                        <i class="fa fa-apple"/> App Store
+                    </button>
+                    <button class="btn btn-secondary btn-sm" t-on-click="onPlayStoreClick">
+                        <i class="fa fa-play"/> Play Store
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

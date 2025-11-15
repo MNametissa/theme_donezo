@@ -1,0 +1,431 @@
+// =============================================================================
+// Donezo Theme - Component Styles
+// =============================================================================
+// General component styling (buttons, forms, badges, etc.)
+
+@import 'donezo_variables';
+
+// -----------------------------------------------------------------------------
+// Buttons
+// -----------------------------------------------------------------------------
+
+.btn {
+    border-radius: $donezo-btn-radius;
+    font-weight: $donezo-font-weight-medium;
+    font-size: $donezo-font-size-sm;
+    padding: $donezo-btn-padding-y $donezo-btn-padding-x;
+    transition: all $donezo-transition-fast;
+    border: 1px solid transparent;
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.2);
+    }
+
+    &.btn-primary {
+        background-color: $donezo-primary;
+        border-color: $donezo-primary;
+        color: $donezo-text-white;
+
+        &:hover:not(:disabled) {
+            background-color: $donezo-primary-medium;
+            border-color: $donezo-primary-medium;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba($donezo-primary, 0.3);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    &.btn-secondary {
+        background-color: $donezo-bg-white;
+        border-color: $donezo-border-color;
+        color: $donezo-text-primary;
+
+        &:hover:not(:disabled) {
+            background-color: $donezo-bg-light;
+            border-color: $donezo-border-dark;
+        }
+    }
+
+    &.btn-success {
+        background-color: $donezo-success;
+        border-color: $donezo-success;
+        color: $donezo-text-white;
+
+        &:hover:not(:disabled) {
+            background-color: darken($donezo-success, 5%);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-danger {
+        background-color: $donezo-danger;
+        border-color: $donezo-danger;
+        color: $donezo-text-white;
+
+        &:hover:not(:disabled) {
+            background-color: darken($donezo-danger, 5%);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-link {
+        color: $donezo-primary;
+        text-decoration: none;
+
+        &:hover {
+            color: $donezo-primary-medium;
+            text-decoration: underline;
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Forms & Inputs
+// -----------------------------------------------------------------------------
+
+.form-control,
+.o_input {
+    border-radius: $donezo-input-radius;
+    border: 1px solid $donezo-input-border-color;
+    padding: $donezo-spacing-sm $donezo-spacing-md;
+    font-size: $donezo-font-size-sm;
+    color: $donezo-text-primary;
+    background-color: $donezo-bg-white;
+    transition: all $donezo-transition-fast;
+
+    &:focus {
+        border-color: $donezo-input-focus-border-color;
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1);
+        outline: none;
+    }
+
+    &::placeholder {
+        color: $donezo-text-light;
+    }
+
+    &:disabled {
+        background-color: $donezo-bg-light;
+        cursor: not-allowed;
+    }
+}
+
+.form-label,
+.o_form_label {
+    font-size: $donezo-font-size-sm;
+    font-weight: $donezo-font-weight-medium;
+    color: $donezo-text-secondary;
+    margin-bottom: $donezo-spacing-xs;
+}
+
+.form-select {
+    border-radius: $donezo-input-radius;
+    border-color: $donezo-input-border-color;
+    padding: $donezo-spacing-sm $donezo-spacing-md;
+
+    &:focus {
+        border-color: $donezo-input-focus-border-color;
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1);
+    }
+}
+
+.form-check-input {
+    border-radius: $donezo-radius-sm;
+    border-color: $donezo-input-border-color;
+
+    &:checked {
+        background-color: $donezo-primary;
+        border-color: $donezo-primary;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Badges & Tags
+// -----------------------------------------------------------------------------
+
+.badge {
+    font-size: $donezo-font-size-xs;
+    font-weight: $donezo-font-weight-semibold;
+    padding: 4px 10px;
+    border-radius: $donezo-tag-radius;
+    display: inline-flex;
+    align-items: center;
+    gap: $donezo-spacing-xs;
+
+    &.badge-primary {
+        background-color: $donezo-tag-bg;
+        color: $donezo-tag-text;
+    }
+
+    &.badge-success {
+        background-color: rgba($donezo-success, 0.1);
+        color: $donezo-success;
+    }
+
+    &.badge-danger {
+        background-color: rgba($donezo-danger, 0.1);
+        color: $donezo-danger;
+    }
+
+    &.badge-warning {
+        background-color: rgba($donezo-warning, 0.1);
+        color: darken($donezo-warning, 15%);
+    }
+
+    &.badge-info {
+        background-color: rgba($donezo-info, 0.1);
+        color: darken($donezo-info, 15%);
+    }
+}
+
+.o_tag {
+    background-color: $donezo-tag-bg;
+    color: $donezo-tag-text;
+    border-radius: $donezo-tag-radius;
+    padding: 4px 10px;
+    font-size: $donezo-font-size-xs;
+    font-weight: $donezo-font-weight-medium;
+}
+
+// -----------------------------------------------------------------------------
+// Cards
+// -----------------------------------------------------------------------------
+
+.card {
+    background-color: $donezo-bg-card;
+    border-radius: $donezo-card-radius;
+    border: 1px solid $donezo-border-light;
+    box-shadow: $donezo-card-shadow;
+    transition: box-shadow $donezo-transition-base;
+
+    &:hover {
+        box-shadow: $donezo-card-shadow-hover;
+    }
+
+    .card-header {
+        background-color: transparent;
+        border-bottom: 1px solid $donezo-border-light;
+        padding: $donezo-spacing-lg;
+        font-weight: $donezo-font-weight-semibold;
+        color: $donezo-text-primary;
+    }
+
+    .card-body {
+        padding: $donezo-spacing-lg;
+    }
+
+    .card-footer {
+        background-color: transparent;
+        border-top: 1px solid $donezo-border-light;
+        padding: $donezo-spacing-lg;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Dropdowns
+// -----------------------------------------------------------------------------
+
+.dropdown-menu {
+    border-radius: $donezo-radius-md;
+    border: 1px solid $donezo-border-light;
+    box-shadow: $donezo-card-shadow-lg;
+    padding: $donezo-spacing-xs;
+
+    .dropdown-item {
+        border-radius: $donezo-radius-sm;
+        padding: $donezo-spacing-sm $donezo-spacing-md;
+        font-size: $donezo-font-size-sm;
+        color: $donezo-text-primary;
+        transition: all $donezo-transition-fast;
+
+        &:hover {
+            background-color: $donezo-bg-light;
+            color: $donezo-primary;
+        }
+
+        &:active {
+            background-color: $donezo-accent-pale;
+            color: $donezo-primary;
+        }
+
+        i {
+            margin-right: $donezo-spacing-sm;
+            color: $donezo-text-muted;
+        }
+    }
+
+    .dropdown-divider {
+        border-color: $donezo-border-light;
+        margin: $donezo-spacing-xs 0;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Modals
+// -----------------------------------------------------------------------------
+
+.modal-content {
+    border-radius: $donezo-radius-lg;
+    border: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    .modal-header {
+        border-bottom: 1px solid $donezo-border-light;
+        padding: $donezo-spacing-lg $donezo-spacing-xl;
+
+        .modal-title {
+            font-weight: $donezo-font-weight-semibold;
+            color: $donezo-text-primary;
+        }
+
+        .btn-close {
+            &:focus {
+                box-shadow: none;
+            }
+        }
+    }
+
+    .modal-body {
+        padding: $donezo-spacing-xl;
+    }
+
+    .modal-footer {
+        border-top: 1px solid $donezo-border-light;
+        padding: $donezo-spacing-lg $donezo-spacing-xl;
+        gap: $donezo-spacing-sm;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Alerts
+// -----------------------------------------------------------------------------
+
+.alert {
+    border-radius: $donezo-radius-md;
+    border: none;
+    padding: $donezo-spacing-md $donezo-spacing-lg;
+
+    &.alert-success {
+        background-color: rgba($donezo-success, 0.1);
+        color: darken($donezo-success, 10%);
+    }
+
+    &.alert-danger {
+        background-color: rgba($donezo-danger, 0.1);
+        color: darken($donezo-danger, 10%);
+    }
+
+    &.alert-warning {
+        background-color: rgba($donezo-warning, 0.1);
+        color: darken($donezo-warning, 20%);
+    }
+
+    &.alert-info {
+        background-color: rgba($donezo-info, 0.1);
+        color: darken($donezo-info, 15%);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Progress Bars
+// -----------------------------------------------------------------------------
+
+.progress {
+    height: 8px;
+    border-radius: $donezo-radius-full;
+    background-color: $donezo-progress-bg;
+
+    .progress-bar {
+        background-color: $donezo-progress-bar;
+        border-radius: $donezo-radius-full;
+        transition: width $donezo-transition-base;
+
+        &.bg-success {
+            background-color: $donezo-success;
+        }
+
+        &.bg-danger {
+            background-color: $donezo-danger;
+        }
+
+        &.bg-warning {
+            background-color: $donezo-warning;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Avatars
+// -----------------------------------------------------------------------------
+
+.donezo-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: $donezo-radius-full;
+    background-color: $donezo-avatar-bg;
+    color: $donezo-avatar-text;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: $donezo-font-weight-semibold;
+    font-size: $donezo-font-size-sm;
+
+    &.donezo-avatar-sm {
+        width: 32px;
+        height: 32px;
+        font-size: $donezo-font-size-xs;
+    }
+
+    &.donezo-avatar-lg {
+        width: 48px;
+        height: 48px;
+        font-size: $donezo-font-size-base;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: $donezo-radius-full;
+        object-fit: cover;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tooltips
+// -----------------------------------------------------------------------------
+
+.tooltip {
+    .tooltip-inner {
+        background-color: $donezo-primary-dark;
+        border-radius: $donezo-radius-sm;
+        padding: $donezo-spacing-xs $donezo-spacing-sm;
+        font-size: $donezo-font-size-xs;
+    }
+
+    &.bs-tooltip-top .tooltip-arrow::before {
+        border-top-color: $donezo-primary-dark;
+    }
+
+    &.bs-tooltip-bottom .tooltip-arrow::before {
+        border-bottom-color: $donezo-primary-dark;
+    }
+
+    &.bs-tooltip-start .tooltip-arrow::before {
+        border-left-color: $donezo-primary-dark;
+    }
+
+    &.bs-tooltip-end .tooltip-arrow::before {
+        border-right-color: $donezo-primary-dark;
+    }
+}
