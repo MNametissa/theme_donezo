@@ -754,6 +754,8 @@ button i, a i, span i, div i {
         margin-right: $donezo-spacing-md !important;
         box-shadow: $donezo-card-shadow !important;
         transition: all $donezo-transition-fast;
+        display: flex !important;
+        flex-direction: row !important; // Left to right layout
 
         &:hover {
             border-color: $donezo-primary !important;
@@ -761,9 +763,20 @@ button i, a i, span i, div i {
             transform: translateY(-2px);
         }
 
-        // Checkbox/toggle shouldn't touch left border
+        // Checkbox/toggle on LEFT side
         .o_setting_left_pane {
-            padding-right: $donezo-spacing-md !important;
+            order: 1 !important; // Ensure it's first
+            flex-shrink: 0 !important;
+            padding-right: $donezo-spacing-lg !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            padding-top: 4px !important;
+        }
+
+        // Content on RIGHT side
+        .o_setting_right_pane {
+            order: 2 !important; // Ensure it's second
+            flex: 1 !important;
         }
 
         // Setting title
@@ -786,7 +799,12 @@ button i, a i, span i, div i {
 
         .o_setting_left_pane {
             .o_field_boolean {
-                .form-check-input {
+                .form-check-input,
+                input[type="checkbox"] {
+                    width: 20px !important;
+                    height: 20px !important;
+                    cursor: pointer !important;
+
                     &:checked {
                         background-color: $donezo-primary !important;
                         border-color: $donezo-primary !important;
@@ -807,7 +825,9 @@ button i, a i, span i, div i {
 
             label {
                 color: $donezo-text-primary !important;
-                font-weight: $donezo-font-weight-medium !important;
+                font-weight: $donezo-font-weight-semibold !important;
+                font-size: $donezo-font-size-base !important;
+                margin-bottom: $donezo-spacing-xs !important;
             }
 
             // Inputs inherit universal sizing
@@ -817,9 +837,14 @@ button i, a i, span i, div i {
 
             .btn-link {
                 color: $donezo-primary !important;
+                font-weight: $donezo-font-weight-medium !important;
 
                 &:hover {
                     color: $donezo-primary-hover !important;
+                }
+
+                i {
+                    margin-right: $donezo-spacing-xs !important;
                 }
             }
         }
