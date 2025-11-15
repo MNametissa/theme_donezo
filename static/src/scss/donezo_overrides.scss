@@ -40,6 +40,10 @@ a[href="/web/database/manager"] {
     display: none !important;
 }
 
+// -----------------------------------------------------------------------------
+// Universal Link & Input Styles
+// -----------------------------------------------------------------------------
+
 // Override all link colors globally
 a {
     color: $donezo-primary !important;
@@ -59,18 +63,71 @@ a {
     }
 }
 
+// Universal input styling
+input:not([type="submit"]):not([type="button"]):not([type="reset"]),
+textarea,
+select,
+.form-control,
+.o_input {
+    border-color: $donezo-border-color !important;
+    background-color: $donezo-bg-primary !important;
+    color: $donezo-text-primary !important;
+    border-radius: $donezo-input-radius !important;
+    transition: all $donezo-transition-fast;
+
+    &::placeholder {
+        color: $donezo-text-muted !important;
+    }
+
+    &:hover:not(:focus):not(:disabled) {
+        border-color: $donezo-primary !important;
+    }
+
+    &:focus {
+        outline: none !important;
+        border-color: $donezo-primary !important;
+        outline-color: $donezo-primary !important;
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+        background-color: $donezo-bg-primary !important;
+    }
+
+    &:focus-visible {
+        outline: none !important;
+        outline-color: transparent !important;
+    }
+
+    &:disabled {
+        background-color: $donezo-bg-tertiary !important;
+        color: $donezo-text-muted !important;
+        cursor: not-allowed;
+    }
+}
+
+// Checkbox and radio button styling
+input[type="checkbox"],
+input[type="radio"],
+.form-check-input {
+    border-color: $donezo-border-color !important;
+
+    &:checked {
+        background-color: $donezo-primary !important;
+        border-color: $donezo-primary !important;
+    }
+
+    &:focus {
+        border-color: $donezo-primary !important;
+        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+    }
+
+    &:hover:not(:checked):not(:disabled) {
+        border-color: $donezo-primary !important;
+    }
+}
+
 // Remove default focus outline colors
 *:focus,
 *:focus-visible {
     outline-color: $donezo-primary !important;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: $donezo-primary !important;
-    outline-color: $donezo-primary !important;
-    box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
 }
 
 // -----------------------------------------------------------------------------
@@ -652,6 +709,183 @@ button i, a i, span i, div i {
         font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome" !important;
         font-weight: 900 !important;
         display: inline-block !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Settings Page Styling
+// -----------------------------------------------------------------------------
+
+// Settings form view
+.o_form_view.o_xxl_form_view,
+.o_settings_container {
+    background-color: $donezo-bg-secondary !important;
+
+    // Settings sections
+    .o_setting_box {
+        background-color: $donezo-bg-primary !important;
+        border: 1px solid $donezo-border-light !important;
+        border-radius: $donezo-card-radius !important;
+        padding: $donezo-spacing-lg !important;
+        margin-bottom: $donezo-spacing-md !important;
+        box-shadow: $donezo-card-shadow !important;
+
+        &:hover {
+            border-color: $donezo-border-color !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .o_setting_left_pane {
+            .o_field_boolean {
+                .form-check-input {
+                    &:checked {
+                        background-color: $donezo-primary !important;
+                        border-color: $donezo-primary !important;
+                    }
+
+                    &:focus {
+                        border-color: $donezo-primary !important;
+                        box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+                    }
+                }
+            }
+        }
+
+        .o_setting_right_pane {
+            .text-muted {
+                color: $donezo-text-secondary !important;
+            }
+
+            label {
+                color: $donezo-text-primary !important;
+                font-weight: $donezo-font-weight-medium !important;
+            }
+
+            input, select, textarea {
+                border-color: $donezo-border-color !important;
+                background-color: $donezo-bg-primary !important;
+                color: $donezo-text-primary !important;
+
+                &:focus {
+                    border-color: $donezo-primary !important;
+                    box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+                }
+            }
+
+            .btn-link {
+                color: $donezo-primary !important;
+
+                &:hover {
+                    color: $donezo-primary-hover !important;
+                }
+            }
+        }
+    }
+
+    // Settings tabs
+    .o_settings_header {
+        background-color: $donezo-bg-primary !important;
+        border-bottom: 1px solid $donezo-border-light !important;
+        padding: $donezo-spacing-md !important;
+        margin-bottom: $donezo-spacing-lg !important;
+
+        .nav-link {
+            color: $donezo-text-secondary !important;
+            border: none !important;
+            padding: $donezo-spacing-sm $donezo-spacing-md !important;
+            border-radius: $donezo-radius-lg !important;
+            transition: all $donezo-transition-fast;
+
+            &:hover {
+                background-color: $donezo-bg-tertiary !important;
+                color: $donezo-text-primary !important;
+            }
+
+            &.active {
+                background-color: $donezo-primary !important;
+                color: $donezo-text-white !important;
+                font-weight: $donezo-font-weight-semibold !important;
+            }
+        }
+    }
+
+    // Settings search
+    .o_searchview {
+        .o_searchview_input {
+            border-color: $donezo-border-color !important;
+            background-color: $donezo-bg-primary !important;
+
+            &:focus {
+                border-color: $donezo-primary !important;
+                box-shadow: 0 0 0 3px rgba($donezo-primary, 0.15) !important;
+            }
+        }
+    }
+
+    // Settings buttons
+    .btn-primary {
+        background-color: $donezo-primary !important;
+        border-color: $donezo-primary !important;
+
+        &:hover {
+            background-color: $donezo-primary-hover !important;
+        }
+    }
+
+    .btn-secondary {
+        background-color: $donezo-bg-secondary !important;
+        border-color: $donezo-border-color !important;
+        color: $donezo-text-primary !important;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+            border-color: $donezo-primary !important;
+        }
+    }
+}
+
+// Hide About section in settings
+.o_settings_container {
+    // Hide About/Company Information section
+    .o_setting_box:has([name="company_informations"]),
+    .o_setting_box:has([string*="About"]),
+    .app_settings_block:has([string*="About"]),
+    [data-key="about"],
+    [data-string="About"] {
+        display: none !important;
+    }
+}
+
+// Settings form sheet
+.o_form_sheet_bg {
+    background-color: $donezo-bg-secondary !important;
+
+    .o_form_sheet {
+        background-color: $donezo-bg-primary !important;
+        border: 1px solid $donezo-border-light !important;
+        box-shadow: $donezo-card-shadow !important;
+        border-radius: $donezo-card-radius !important;
+    }
+}
+
+// Settings statusbar
+.o_form_statusbar {
+    background-color: $donezo-bg-primary !important;
+    border-bottom: 1px solid $donezo-border-light !important;
+
+    .o_statusbar_status {
+        .o_arrow_button {
+            color: $donezo-text-secondary !important;
+
+            &.btn-primary {
+                background-color: $donezo-primary !important;
+                color: $donezo-text-white !important;
+            }
+
+            &:hover {
+                background-color: $donezo-bg-tertiary !important;
+            }
+        }
     }
 }
 
