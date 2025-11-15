@@ -355,7 +355,7 @@
     .o_searchview_input_container {
         border-radius: $donezo-input-radius;
         border: 1px solid $donezo-input-border-color;
-        background-color: $donezo-bg-white;
+        background-color: $donezo-bg-primary;
         transition: all $donezo-transition-fast;
 
         &:focus-within {
@@ -414,7 +414,7 @@
                 }
 
                 &:not(.fc-button-primary) {
-                    background-color: $donezo-bg-white;
+                    background-color: $donezo-bg-primary;
                     color: $donezo-text-primary;
 
                     &:hover:not(:disabled) {
