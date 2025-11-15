@@ -125,10 +125,8 @@ select,
 // Checkbox and radio button styling
 input[type="checkbox"],
 input[type="radio"],
-.form-check-input,
-.o_checkbox input {
+.form-check-input {
     border-color: $donezo-border-color !important;
-    margin-left: $donezo-spacing-sm !important; // Space from left edge
 
     &:checked {
         background-color: $donezo-primary !important;
@@ -741,77 +739,24 @@ button i, a i, span i, div i {
 .o_form_view.o_xxl_form_view,
 .o_settings_container {
     background-color: $donezo-bg-secondary !important;
-    padding: $donezo-spacing-lg !important;
 
-    // Settings sections/cards - SINGLE LINE ONLY
-    .o_setting_box,
-    .app_settings_block {
+    // Settings sections
+    .o_setting_box {
         background-color: $donezo-bg-primary !important;
         border: 1px solid $donezo-border-light !important;
         border-radius: $donezo-card-radius !important;
-        padding: $donezo-spacing-md $donezo-spacing-lg !important; // Compact vertical padding
-        margin-bottom: 0 !important; // No vertical spacing between cards
-        margin-right: $donezo-spacing-lg !important; // Horizontal spacing only
+        padding: $donezo-spacing-lg !important;
+        margin-bottom: $donezo-spacing-md !important;
         box-shadow: $donezo-card-shadow !important;
-        transition: all $donezo-transition-fast;
-        display: inline-flex !important; // Inline to prevent wrapping
-        flex-direction: row !important;
-        width: auto !important; // Auto width
-        max-width: none !important; // No max width restriction
-        flex: 0 0 auto !important; // Don't grow or shrink
-        vertical-align: top !important;
 
         &:hover {
-            border-color: $donezo-primary !important;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
-            transform: translateY(-2px);
-        }
-
-        // Checkbox/toggle on LEFT side - MORE SPACING
-        .o_setting_left_pane {
-            order: 1 !important;
-            flex-shrink: 0 !important;
-            padding-right: $donezo-spacing-lg !important; // Increased spacing
-            padding-left: $donezo-spacing-md !important; // MORE space from left border
-            display: flex !important;
-            align-items: flex-start !important;
-            padding-top: 4px !important;
-        }
-
-        // Content on RIGHT side
-        .o_setting_right_pane {
-            order: 2 !important;
-            flex: 1 !important;
-            padding-right: $donezo-spacing-md !important; // Space from right border
-        }
-
-        // Setting title
-        .o_setting_title,
-        h2, h3, h4 {
-            color: $donezo-text-primary !important;
-            font-weight: $donezo-font-weight-semibold !important;
-            font-size: $donezo-font-size-lg !important;
-            margin-bottom: $donezo-spacing-sm !important;
-        }
-
-        // Setting description
-        .text-muted,
-        .o_form_label_empty,
-        small {
-            color: $donezo-text-secondary !important;
-            font-size: $donezo-font-size-sm !important;
-            line-height: 1.6 !important;
+            border-color: $donezo-border-color !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
         }
 
         .o_setting_left_pane {
             .o_field_boolean {
-                .form-check-input,
-                input[type="checkbox"] {
-                    width: 20px !important;
-                    height: 20px !important;
-                    cursor: pointer !important;
-                    margin-left: 0 !important; // Override global checkbox margin
-
+                .form-check-input {
                     &:checked {
                         background-color: $donezo-primary !important;
                         border-color: $donezo-primary !important;
@@ -832,9 +777,7 @@ button i, a i, span i, div i {
 
             label {
                 color: $donezo-text-primary !important;
-                font-weight: $donezo-font-weight-semibold !important;
-                font-size: $donezo-font-size-base !important;
-                margin-bottom: $donezo-spacing-xs !important;
+                font-weight: $donezo-font-weight-medium !important;
             }
 
             // Inputs inherit universal sizing
@@ -844,98 +787,38 @@ button i, a i, span i, div i {
 
             .btn-link {
                 color: $donezo-primary !important;
-                font-weight: $donezo-font-weight-medium !important;
 
                 &:hover {
                     color: $donezo-primary-hover !important;
                 }
-
-                i {
-                    margin-right: $donezo-spacing-xs !important;
-                }
             }
         }
     }
 
-    // Settings left navigation panel
-    .o_settings_container > .o_settings_list,
-    .settings_tab {
+    // Settings tabs
+    .o_settings_header {
         background-color: $donezo-bg-primary !important;
-        border-right: 1px solid $donezo-border-light !important;
+        border-bottom: 1px solid $donezo-border-light !important;
         padding: $donezo-spacing-md !important;
-        position: sticky;
-        top: 0;
+        margin-bottom: $donezo-spacing-lg !important;
 
-        .settings_tab_link,
-        .nav-link,
-        button {
-            display: flex !important;
-            align-items: center !important;
-            gap: $donezo-spacing-sm !important;
-            padding: $donezo-spacing-md !important;
-            margin-bottom: $donezo-spacing-xs !important;
-            border-radius: $donezo-radius-lg !important;
-            border: none !important;
-            border-left: none !important; // Remove purple left border
-            background: transparent !important;
+        .nav-link {
             color: $donezo-text-secondary !important;
-            font-weight: $donezo-font-weight-medium !important;
+            border: none !important;
+            padding: $donezo-spacing-sm $donezo-spacing-md !important;
+            border-radius: $donezo-radius-lg !important;
             transition: all $donezo-transition-fast;
-            text-align: left !important;
-            width: 100% !important;
-            position: relative !important;
-
-            // Remove any default left border or indicator
-            &::before {
-                display: none !important;
-            }
-
-            // Icons in navigation
-            i, .fa, [class*="fa-"] {
-                color: $donezo-text-secondary !important;
-                font-size: $donezo-font-size-lg !important;
-                width: 24px !important;
-                transition: color $donezo-transition-fast;
-            }
 
             &:hover {
                 background-color: $donezo-bg-tertiary !important;
                 color: $donezo-text-primary !important;
-                border-left: none !important;
-
-                i, .fa, [class*="fa-"] {
-                    color: $donezo-primary !important;
-                }
             }
 
-            &.active,
-            &.selected {
-                background-color: $donezo-accent !important;
-                color: $donezo-primary !important;
+            &.active {
+                background-color: $donezo-primary !important;
+                color: $donezo-text-white !important;
                 font-weight: $donezo-font-weight-semibold !important;
-                border-left: 3px solid $donezo-primary !important; // Green left border for active
-                padding-left: calc(#{$donezo-spacing-md} - 3px) !important; // Compensate for border
-
-                i, .fa, [class*="fa-"] {
-                    color: $donezo-primary !important;
-                }
             }
-        }
-    }
-
-    // Settings header/tabs
-    .o_settings_header {
-        background-color: $donezo-bg-primary !important;
-        border-bottom: 2px solid $donezo-border-light !important;
-        padding: $donezo-spacing-lg !important;
-        margin-bottom: $donezo-spacing-xl !important;
-        border-radius: $donezo-card-radius $donezo-card-radius 0 0 !important;
-
-        h1, .o_form_title {
-            color: $donezo-text-primary !important;
-            font-size: $donezo-font-size-3xl !important;
-            font-weight: $donezo-font-weight-bold !important;
-            margin: 0 !important;
         }
     }
 
@@ -953,112 +836,36 @@ button i, a i, span i, div i {
     }
 
     // Settings buttons
-    .btn-primary,
-    button.btn-primary {
+    .btn-primary {
         background-color: $donezo-primary !important;
         border-color: $donezo-primary !important;
-        color: $donezo-text-white !important;
-        padding: 10px 20px !important;
-        border-radius: $donezo-btn-radius !important;
-        font-weight: $donezo-font-weight-semibold !important;
-        transition: all $donezo-transition-fast;
 
         &:hover {
             background-color: $donezo-primary-hover !important;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba($donezo-primary, 0.3) !important;
         }
     }
 
     .btn-secondary {
-        background-color: $donezo-bg-primary !important;
-        border: 1px solid $donezo-border-color !important;
+        background-color: $donezo-bg-secondary !important;
+        border-color: $donezo-border-color !important;
         color: $donezo-text-primary !important;
-        padding: 10px 20px !important;
-        border-radius: $donezo-btn-radius !important;
-        font-weight: $donezo-font-weight-medium !important;
 
         &:hover {
             background-color: $donezo-bg-tertiary !important;
             border-color: $donezo-primary !important;
         }
     }
-
-    .btn-link {
-        color: $donezo-primary !important;
-        font-weight: $donezo-font-weight-medium !important;
-        text-decoration: none !important;
-
-        &:hover {
-            color: $donezo-primary-hover !important;
-            text-decoration: underline !important;
-        }
-
-        i, .fa {
-            margin-right: $donezo-spacing-xs !important;
-        }
-    }
-
-    // Save/Discard buttons at top
-    .o_control_panel {
-        .o_cp_buttons {
-            gap: $donezo-spacing-sm !important;
-
-            .btn {
-                padding: 10px 24px !important;
-                border-radius: $donezo-btn-radius !important;
-                font-weight: $donezo-font-weight-semibold !important;
-            }
-        }
-    }
 }
 
-// Hide About section and Odoo branding in settings
+// Hide About section in settings
 .o_settings_container {
     // Hide About/Company Information section
     .o_setting_box:has([name="company_informations"]),
     .o_setting_box:has([string*="About"]),
     .app_settings_block:has([string*="About"]),
     [data-key="about"],
-    [data-string="About"],
-    .settings_tab_link:has([string*="About"]) {
+    [data-string="About"] {
         display: none !important;
-    }
-
-    // FORCE single-line layout - NO WRAPPING
-    .o_settings_container_main,
-    .row.o_settings_container {
-        display: block !important; // Block for inline-flex children
-        white-space: nowrap !important; // Prevent wrapping
-        overflow-x: auto !important; // Scroll if needed
-        overflow-y: hidden !important;
-        gap: 0 !important;
-        padding: $donezo-spacing-lg !important;
-
-        // Hide scrollbar for cleaner look
-        &::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        &::-webkit-scrollbar-track {
-            background: $donezo-bg-tertiary;
-            border-radius: 4px;
-        }
-
-        &::-webkit-scrollbar-thumb {
-            background: $donezo-border-color;
-            border-radius: 4px;
-
-            &:hover {
-                background: $donezo-primary;
-            }
-        }
-    }
-
-    // Settings app blocks container
-    .app_settings_block {
-        display: inline-flex !important;
-        white-space: normal !important; // Allow text wrapping inside cards
     }
 }
 
