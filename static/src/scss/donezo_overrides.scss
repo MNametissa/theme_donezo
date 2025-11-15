@@ -743,21 +743,23 @@ button i, a i, span i, div i {
     background-color: $donezo-bg-secondary !important;
     padding: $donezo-spacing-lg !important;
 
-    // Settings sections/cards
+    // Settings sections/cards - SINGLE LINE ONLY
     .o_setting_box,
     .app_settings_block {
         background-color: $donezo-bg-primary !important;
         border: 1px solid $donezo-border-light !important;
         border-radius: $donezo-card-radius !important;
-        padding: $donezo-spacing-lg !important; // Reduced from XL to LG
-        margin-bottom: $donezo-spacing-md !important;
-        margin-right: $donezo-spacing-lg !important; // Good spacing between cards
+        padding: $donezo-spacing-md $donezo-spacing-lg !important; // Compact vertical padding
+        margin-bottom: 0 !important; // No vertical spacing between cards
+        margin-right: $donezo-spacing-lg !important; // Horizontal spacing only
         box-shadow: $donezo-card-shadow !important;
         transition: all $donezo-transition-fast;
-        display: flex !important;
-        flex-direction: row !important; // Left to right layout
-        max-width: 450px !important; // Limit card width so more fit per row
-        flex: 0 1 auto !important; // Don't grow, can shrink
+        display: inline-flex !important; // Inline to prevent wrapping
+        flex-direction: row !important;
+        width: auto !important; // Auto width
+        max-width: none !important; // No max width restriction
+        flex: 0 0 auto !important; // Don't grow or shrink
+        vertical-align: top !important;
 
         &:hover {
             border-color: $donezo-primary !important;
@@ -765,12 +767,12 @@ button i, a i, span i, div i {
             transform: translateY(-2px);
         }
 
-        // Checkbox/toggle on LEFT side
+        // Checkbox/toggle on LEFT side - MORE SPACING
         .o_setting_left_pane {
-            order: 1 !important; // Ensure it's first
+            order: 1 !important;
             flex-shrink: 0 !important;
-            padding-right: $donezo-spacing-md !important;
-            padding-left: $donezo-spacing-sm !important; // Space from left border
+            padding-right: $donezo-spacing-lg !important; // Increased spacing
+            padding-left: $donezo-spacing-md !important; // MORE space from left border
             display: flex !important;
             align-items: flex-start !important;
             padding-top: 4px !important;
@@ -778,8 +780,9 @@ button i, a i, span i, div i {
 
         // Content on RIGHT side
         .o_setting_right_pane {
-            order: 2 !important; // Ensure it's second
+            order: 2 !important;
             flex: 1 !important;
+            padding-right: $donezo-spacing-md !important; // Space from right border
         }
 
         // Setting title
@@ -1022,19 +1025,40 @@ button i, a i, span i, div i {
         display: none !important;
     }
 
-    // Single-line flexbox layout for setting cards
+    // FORCE single-line layout - NO WRAPPING
     .o_settings_container_main,
     .row.o_settings_container {
-        display: flex !important;
-        flex-wrap: wrap !important; // Allow wrapping if needed
-        gap: 0 !important; // Handled by card margins
+        display: block !important; // Block for inline-flex children
+        white-space: nowrap !important; // Prevent wrapping
+        overflow-x: auto !important; // Scroll if needed
+        overflow-y: hidden !important;
+        gap: 0 !important;
         padding: $donezo-spacing-lg !important;
-        align-items: flex-start !important;
+
+        // Hide scrollbar for cleaner look
+        &::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: $donezo-bg-tertiary;
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $donezo-border-color;
+            border-radius: 4px;
+
+            &:hover {
+                background: $donezo-primary;
+            }
+        }
     }
 
     // Settings app blocks container
     .app_settings_block {
-        display: inline-flex !important; // Allow multiple per row
+        display: inline-flex !important;
+        white-space: normal !important; // Allow text wrapping inside cards
     }
 }
 
