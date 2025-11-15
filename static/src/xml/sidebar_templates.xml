@@ -49,11 +49,14 @@
                                 <!-- Submenu (nested children) -->
                                 <t t-if="hasChildren(menu)">
                                     <ul class="donezo-sidebar-submenu" t-att-class="{ 'expanded': isMenuExpanded(menu) }">
-                                        <t t-foreach="menu.childrenTree" t-as="submenu" t-key="submenu.id">
+                                        <t t-foreach="getFilteredChildren(menu)" t-as="submenu" t-key="submenu.id">
                                             <li>
                                                 <a class="donezo-sidebar-item donezo-sidebar-subitem"
                                                    t-att-class="{ 'active': isMenuActive(submenu) }"
                                                    t-on-click="() => this.onMenuClick(submenu)">
+                                                    <span class="donezo-sidebar-item-icon">
+                                                        <i t-att-class="'fa ' + getMenuIcon(submenu)"/>
+                                                    </span>
                                                     <span class="donezo-sidebar-item-text" t-esc="submenu.name"/>
                                                 </a>
                                             </li>

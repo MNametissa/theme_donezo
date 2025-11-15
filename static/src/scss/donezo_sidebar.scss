@@ -260,6 +260,15 @@
         font-weight: $donezo-font-weight-normal;
         color: $donezo-text-secondary;
 
+        .donezo-sidebar-item-icon {
+            width: 16px;
+            height: 16px;
+
+            i {
+                font-size: 14px;
+            }
+        }
+
         .donezo-sidebar-item-text {
             font-weight: $donezo-font-weight-normal;
         }
@@ -267,12 +276,20 @@
         &:hover {
             color: $donezo-text-primary;
             background-color: $donezo-bg-tertiary;
+
+            .donezo-sidebar-item-icon {
+                color: $donezo-primary;
+            }
         }
 
         &.active {
             color: $donezo-primary;
             background-color: $donezo-accent;
             font-weight: $donezo-font-weight-medium;
+
+            .donezo-sidebar-item-icon {
+                color: $donezo-primary;
+            }
         }
     }
 }

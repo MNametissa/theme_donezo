@@ -81,10 +81,28 @@ export class DonezoSidebar extends Component {
     }
 
     /**
-     * Check if menu has children
+     * Get filtered children (exclude parent and optionally configuration)
+     */
+    getFilteredChildren(menu) {
+        if (!menu.childrenTree) return [];
+
+        return menu.childrenTree.filter(child => {
+            // Don't show the parent menu as its own child
+            if (child.id === menu.id) return false;
+
+            // Optionally filter out Configuration items (uncomment if needed)
+            // const childName = (child.name || '').toLowerCase();
+            // if (childName.includes('configuration')) return false;
+
+            return true;
+        });
+    }
+
+    /**
+     * Check if menu has children (after filtering)
      */
     hasChildren(menu) {
-        return menu.childrenTree && menu.childrenTree.length > 0;
+        return this.getFilteredChildren(menu).length > 0;
     }
 
     /**
@@ -219,6 +237,12 @@ export class DonezoSidebar extends Component {
             'contact': 'fa-address-book',
             'contacts': 'fa-address-book',
             'partner': 'fa-address-book',
+
+            // Common submenu items
+            'configuration': 'fa-sliders',
+            'config': 'fa-sliders',
+            'reporting': 'fa-chart-line',
+            'report': 'fa-chart-line',
 
             // Default
             'default': 'fa-cube',
