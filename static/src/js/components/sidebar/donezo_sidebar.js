@@ -304,10 +304,7 @@ export class DonezoSidebar extends Component {
      */
     onPreferencesClick() {
         this.closeUserDropdown();
-        this.actionService.doAction({
-            type: 'ir.actions.client',
-            tag: 'res_config_settings',
-        });
+        this.actionService.doAction("base.action_res_users_my");
     }
 
     /**
@@ -315,10 +312,13 @@ export class DonezoSidebar extends Component {
      */
     onSettingsClick() {
         this.closeUserDropdown();
-        this.actionService.doAction({
-            type: 'ir.actions.client',
-            tag: 'res_config_settings',
-        });
+        // Navigate to Settings menu (first settings menu found)
+        const settingsMenus = this.menuItems.filter(m =>
+            (m.name || '').toLowerCase().includes('setting')
+        );
+        if (settingsMenus.length > 0 && settingsMenus[0].actionID) {
+            this.actionService.doAction(settingsMenus[0].actionID);
+        }
     }
 
     /**

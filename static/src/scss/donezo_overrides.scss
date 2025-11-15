@@ -721,3 +721,257 @@ button i, a i, span i, div i {
         }
     }
 }
+
+// -----------------------------------------------------------------------------
+// Login Page Styling
+// -----------------------------------------------------------------------------
+
+// Main login page container
+.o_login_page,
+.oe_login_form {
+    background-color: $donezo-bg-secondary !important;
+
+    // Login form card
+    .card, .o_login_auth {
+        background-color: $donezo-bg-primary !important;
+        border: 1px solid $donezo-border-light !important;
+        border-radius: $donezo-card-radius !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+        padding: $donezo-spacing-xl !important;
+
+        .card-body {
+            padding: $donezo-spacing-lg !important;
+        }
+    }
+
+    // Logo area
+    .o_login_logo,
+    .oe_logo {
+        text-align: center;
+        margin-bottom: $donezo-spacing-xl !important;
+        position: relative;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        // Hide default Odoo logo
+        img {
+            display: none !important;
+        }
+
+        // Custom "Donezo" logo text
+        &::before {
+            content: 'Donezo';
+            font-size: $donezo-font-size-3xl;
+            font-weight: $donezo-font-weight-bold;
+            background: linear-gradient(135deg, $donezo-primary, $donezo-primary-light);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        // Optional: Add icon before text
+        &::after {
+            content: '\f00c';
+            font-family: "Font Awesome 6 Free", "FontAwesome" !important;
+            font-weight: 900 !important;
+            color: $donezo-primary;
+            font-size: 24px;
+            margin-left: 12px;
+            display: inline-block;
+        }
+    }
+
+    // Form labels
+    label, .form-label {
+        color: $donezo-text-primary !important;
+        font-weight: $donezo-font-weight-medium !important;
+        font-size: $donezo-font-size-sm !important;
+        margin-bottom: $donezo-spacing-xs !important;
+    }
+
+    // Form inputs
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    .form-control {
+        background-color: $donezo-bg-secondary !important;
+        border: 1px solid $donezo-border-color !important;
+        border-radius: $donezo-input-radius !important;
+        color: $donezo-text-primary !important;
+        padding: 12px 16px !important;
+        font-size: $donezo-font-size-base !important;
+        transition: all $donezo-transition-fast;
+
+        &::placeholder {
+            color: $donezo-text-muted !important;
+        }
+
+        &:focus {
+            outline: none !important;
+            border-color: $donezo-primary !important;
+            background-color: $donezo-bg-primary !important;
+            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.1) !important;
+        }
+
+        &:hover:not(:focus) {
+            border-color: $donezo-primary !important;
+        }
+    }
+
+    // Login button
+    .btn-primary,
+    button[type="submit"] {
+        background-color: $donezo-primary !important;
+        border-color: $donezo-primary !important;
+        color: $donezo-text-white !important;
+        border-radius: $donezo-btn-radius !important;
+        padding: 12px 24px !important;
+        font-weight: $donezo-font-weight-semibold !important;
+        font-size: $donezo-font-size-base !important;
+        width: 100% !important;
+        transition: all $donezo-transition-fast;
+
+        &:hover {
+            background-color: $donezo-primary-hover !important;
+            border-color: $donezo-primary-hover !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba($donezo-primary, 0.3) !important;
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($donezo-primary, 0.2) !important;
+        }
+    }
+
+    // Secondary links (Reset password, Choose user, etc.)
+    .o_login_auth a,
+    a:not(.btn) {
+        color: $donezo-primary !important;
+        font-size: $donezo-font-size-sm !important;
+        font-weight: $donezo-font-weight-medium !important;
+        text-decoration: none !important;
+        transition: color $donezo-transition-fast;
+
+        &:hover {
+            color: $donezo-primary-hover !important;
+            text-decoration: underline !important;
+        }
+    }
+
+    // "Log in as superuser" link
+    .text-center a,
+    .o_login_auth + a {
+        color: $donezo-text-secondary !important;
+        font-size: $donezo-font-size-sm !important;
+
+        &:hover {
+            color: $donezo-primary !important;
+        }
+    }
+
+    // Footer links (Manage Databases, Powered by Odoo)
+    .o_login_footer,
+    .text-muted,
+    small {
+        color: $donezo-text-muted !important;
+        font-size: $donezo-font-size-xs !important;
+
+        a {
+            color: $donezo-text-secondary !important;
+            text-decoration: none !important;
+
+            &:hover {
+                color: $donezo-primary !important;
+                text-decoration: underline !important;
+            }
+        }
+    }
+
+    // "Don't have an account?" section
+    .text-center {
+        color: $donezo-text-secondary !important;
+        font-size: $donezo-font-size-sm !important;
+        margin-top: $donezo-spacing-lg !important;
+    }
+
+    // Error/Alert messages
+    .alert {
+        border-radius: $donezo-radius-lg !important;
+        border: none !important;
+        font-size: $donezo-font-size-sm !important;
+
+        &.alert-danger {
+            background-color: rgba(#EF4444, 0.1) !important;
+            color: #DC2626 !important;
+        }
+
+        &.alert-info {
+            background-color: rgba($donezo-primary, 0.1) !important;
+            color: $donezo-primary !important;
+        }
+
+        &.alert-warning {
+            background-color: rgba(#F59E0B, 0.1) !important;
+            color: #D97706 !important;
+        }
+
+        &.alert-success {
+            background-color: rgba($donezo-primary, 0.1) !important;
+            color: $donezo-primary !important;
+        }
+    }
+
+    // Database selection (if shown)
+    .list-group-item {
+        background-color: $donezo-bg-primary !important;
+        border: 1px solid $donezo-border-light !important;
+        color: $donezo-text-primary !important;
+        transition: all $donezo-transition-fast;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+            border-color: $donezo-primary !important;
+        }
+
+        &.active {
+            background-color: $donezo-primary !important;
+            border-color: $donezo-primary !important;
+            color: $donezo-text-white !important;
+        }
+    }
+}
+
+// Database manager page
+.o_database_list,
+.o_database_management {
+    background-color: $donezo-bg-secondary !important;
+
+    .list-group-item {
+        background-color: $donezo-bg-primary !important;
+        border-color: $donezo-border-light !important;
+        color: $donezo-text-primary !important;
+        border-radius: $donezo-radius-lg !important;
+        margin-bottom: $donezo-spacing-sm !important;
+
+        &:hover {
+            background-color: $donezo-bg-tertiary !important;
+            border-color: $donezo-primary !important;
+        }
+    }
+
+    .btn-primary {
+        background-color: $donezo-primary !important;
+        border-color: $donezo-primary !important;
+
+        &:hover {
+            background-color: $donezo-primary-hover !important;
+        }
+    }
+}

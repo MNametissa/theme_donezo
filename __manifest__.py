@@ -55,6 +55,11 @@
             'theme_donezo/static/src/xml/sidebar_templates.xml',
             'theme_donezo/static/src/xml/widget_templates.xml',
         ],
+        'web.assets_frontend': [
+            # Login page and frontend styling
+            'theme_donezo/static/src/scss/donezo_variables.scss',
+            'theme_donezo/static/src/scss/donezo_overrides.scss',
+        ],
     },
     'installable': True,
     'application': False,
