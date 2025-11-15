@@ -181,10 +181,11 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        color: $donezo-text-muted;
+        color: $donezo-text-secondary;
 
         i {
-            font-size: $donezo-font-size-lg;
+            font-size: 18px; // Slightly larger for better visibility
+            line-height: 1;
         }
     }
 
@@ -244,17 +245,27 @@
 
     // Submenu items (nested)
     &.donezo-sidebar-subitem {
-        padding-left: calc(#{$donezo-spacing-lg} + 20px + #{$donezo-spacing-md});
+        padding-left: calc(12px + #{$donezo-spacing-md}); // Account for connector line
+        padding-right: $donezo-spacing-md;
+        margin-left: 0;
+        margin-right: $donezo-spacing-sm;
         font-size: $donezo-font-size-sm;
-        color: $donezo-text-muted;
+        font-weight: $donezo-font-weight-normal;
+        color: $donezo-text-secondary;
+
+        .donezo-sidebar-item-text {
+            font-weight: $donezo-font-weight-normal;
+        }
 
         &:hover {
             color: $donezo-text-primary;
+            background-color: $donezo-bg-tertiary;
         }
 
         &.active {
             color: $donezo-primary;
             background-color: $donezo-accent;
+            font-weight: $donezo-font-weight-medium;
         }
     }
 }
@@ -263,13 +274,43 @@
 .donezo-sidebar-submenu {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0 0 0 calc(#{$donezo-spacing-lg} + 10px); // Indent for connector line
     max-height: 0;
     overflow: hidden;
     transition: max-height $donezo-transition-base ease-out;
+    position: relative;
+
+    // Connector line
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 8px;
+        width: 1px;
+        background-color: $donezo-border-color;
+    }
 
     &.expanded {
         max-height: 500px; // Arbitrary large value
+        margin-top: $donezo-spacing-xs;
+        margin-bottom: $donezo-spacing-xs;
+    }
+
+    li {
+        position: relative;
+
+        // Horizontal connector from line to item
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 12px;
+            height: 1px;
+            background-color: $donezo-border-color;
+            transform: translateY(-50%);
+        }
     }
 }
 
