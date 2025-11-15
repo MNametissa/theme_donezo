@@ -2,6 +2,8 @@
 
 import { Component, useState } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
+import { user } from "@web/core/user";
+import { session } from "@web/session";
 
 /**
  * Donezo Sidebar Component
@@ -21,8 +23,6 @@ export class DonezoSidebar extends Component {
     setup() {
         this.menuService = useService("menu");
         this.actionService = useService("action");
-        this.userService = useService("user");
-        this.orm = useService("orm");
 
         this.state = useState({
             collapsed: false,
@@ -30,9 +30,9 @@ export class DonezoSidebar extends Component {
             activeMenuId: null,
         });
 
-        // Get current user info
-        this.currentUser = this.userService.userId;
-        this.userName = this.userService.userName;
+        // Get current user info from session/user objects
+        this.currentUser = user.userId || session.uid;
+        this.userName = user.name || session.name || "User";
         this.userInitials = this.getUserInitials(this.userName);
     }
 
