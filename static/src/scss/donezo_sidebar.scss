@@ -1,11 +1,11 @@
 // =============================================================================
 // Donezo Theme - Sidebar Styles
 // =============================================================================
-// Dark green sidebar with white text
+// WHITE sidebar with minimal green accents (matches reference design)
 // Variables are loaded via manifest (web.assets_backend)
 
 // -----------------------------------------------------------------------------
-// Sidebar Container - DARK GREEN BACKGROUND
+// Sidebar Container - WHITE BACKGROUND
 // -----------------------------------------------------------------------------
 
 .donezo-sidebar {
@@ -15,7 +15,7 @@
     color: $donezo-sidebar-text;
     display: flex;
     flex-direction: column;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid $donezo-sidebar-border;
     z-index: $donezo-z-sidebar;
     transition: width $donezo-transition-base;
     position: relative;
@@ -51,33 +51,33 @@
 // -----------------------------------------------------------------------------
 
 .donezo-sidebar-header {
-    padding: $donezo-spacing-lg;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: $donezo-spacing-xl $donezo-spacing-lg;
     display: flex;
     align-items: center;
     gap: $donezo-spacing-md;
     min-height: $donezo-navbar-height;
+    border-bottom: 1px solid $donezo-sidebar-border;
 
     .donezo-sidebar-logo {
-        width: 32px;
-        height: 32px;
-        background-color: $donezo-accent;
-        border-radius: $donezo-radius-md;
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, $donezo-gradient-start, $donezo-gradient-end);
+        border-radius: $donezo-radius-lg;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
 
         i {
-            color: $donezo-primary-dark;
+            color: $donezo-text-white;
             font-size: $donezo-font-size-xl;
         }
     }
 
     .donezo-sidebar-logo-text {
-        font-size: $donezo-font-size-lg;
+        font-size: $donezo-font-size-xl;
         font-weight: $donezo-font-weight-bold;
-        color: $donezo-text-white;
+        color: $donezo-text-primary;
         white-space: nowrap;
         transition: opacity $donezo-transition-base, width $donezo-transition-base;
     }
@@ -86,18 +86,19 @@
         margin-left: auto;
         background: none;
         border: none;
-        color: $donezo-text-white;
+        color: $donezo-text-muted;
         cursor: pointer;
         padding: $donezo-spacing-xs;
         border-radius: $donezo-radius-sm;
         transition: all $donezo-transition-fast;
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: $donezo-bg-tertiary;
+            color: $donezo-text-primary;
         }
 
         i {
-            font-size: $donezo-font-size-lg;
+            font-size: $donezo-font-size-base;
         }
     }
 }
@@ -122,11 +123,11 @@
     }
 
     &::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.2);
+        background: $donezo-border-color;
         border-radius: $donezo-radius-full;
 
         &:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: $donezo-border-dark;
         }
     }
 }
@@ -145,7 +146,7 @@
     font-weight: $donezo-font-weight-semibold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.5);
+    color: $donezo-text-muted;
     margin-bottom: $donezo-spacing-xs;
     white-space: nowrap;
     transition: opacity $donezo-transition-base;
@@ -162,13 +163,15 @@
     align-items: center;
     gap: $donezo-spacing-md;
     padding: $donezo-spacing-sm $donezo-spacing-lg;
-    color: rgba(255, 255, 255, 0.85);
+    color: $donezo-sidebar-text;
     text-decoration: none;
     font-size: $donezo-font-size-sm;
     font-weight: $donezo-font-weight-medium;
     cursor: pointer;
     transition: all $donezo-transition-fast;
-    border-left: 3px solid transparent;
+    border-radius: $donezo-radius-md;
+    margin: 2px $donezo-spacing-sm;
+    position: relative;
     white-space: nowrap;
 
     .donezo-sidebar-item-icon {
@@ -178,11 +181,12 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        color: $donezo-text-secondary;
 
         i {
             font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome" !important;
             font-weight: 900 !important; // Solid icons
-            font-size: $donezo-font-size-lg;
+            font-size: 18px; // Slightly larger for better visibility
             line-height: 1;
             display: inline-block;
             font-style: normal;
@@ -198,10 +202,10 @@
     }
 
     .donezo-sidebar-item-badge {
-        background-color: $donezo-accent;
-        color: $donezo-primary-dark;
+        background-color: $donezo-bg-tertiary;
+        color: $donezo-text-secondary;
         font-size: $donezo-font-size-xs;
-        font-weight: $donezo-font-weight-bold;
+        font-weight: $donezo-font-weight-semibold;
         padding: 2px 8px;
         border-radius: $donezo-radius-full;
         min-width: 20px;
@@ -210,20 +214,32 @@
     }
 
     .donezo-sidebar-item-arrow {
-        color: rgba(255, 255, 255, 0.7);
+        color: $donezo-text-muted;
         font-size: $donezo-font-size-sm;
         transition: transform $donezo-transition-fast, opacity $donezo-transition-base;
     }
 
     &:hover {
         background-color: $donezo-sidebar-item-hover-bg;
-        color: $donezo-text-white;
+        color: $donezo-sidebar-text-active;
+
+        .donezo-sidebar-item-icon {
+            color: $donezo-text-primary;
+        }
     }
 
     &.active {
         background-color: $donezo-sidebar-item-active-bg;
-        color: $donezo-text-white;
-        border-left: 3px solid $donezo-accent;
+        color: $donezo-sidebar-text-active;
+
+        .donezo-sidebar-item-icon {
+            color: $donezo-primary;
+        }
+
+        .donezo-sidebar-item-badge {
+            background-color: $donezo-primary;
+            color: $donezo-text-white;
+        }
     }
 
     &.donezo-sidebar-item-parent {
@@ -242,7 +258,7 @@
         margin-right: $donezo-spacing-sm;
         font-size: $donezo-font-size-sm;
         font-weight: $donezo-font-weight-normal;
-        color: rgba(255, 255, 255, 0.75);
+        color: $donezo-text-secondary;
 
         .donezo-sidebar-item-icon {
             width: 16px;
@@ -258,14 +274,22 @@
         }
 
         &:hover {
-            color: $donezo-text-white;
-            background-color: rgba(255, 255, 255, 0.1);
+            color: $donezo-text-primary;
+            background-color: $donezo-bg-tertiary;
+
+            .donezo-sidebar-item-icon {
+                color: $donezo-primary;
+            }
         }
 
         &.active {
-            color: $donezo-text-white;
-            background-color: $donezo-primary;
+            color: $donezo-primary;
+            background-color: $donezo-accent;
             font-weight: $donezo-font-weight-medium;
+
+            .donezo-sidebar-item-icon {
+                color: $donezo-primary;
+            }
         }
     }
 }
@@ -298,8 +322,8 @@
             top: 0;
             width: 16px;
             height: 50%;
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid $donezo-border-color;
+            border-bottom: 1px solid $donezo-border-color;
             border-bottom-left-radius: 8px;
         }
 
@@ -311,7 +335,7 @@
             top: 50%;
             bottom: 0;
             width: 1px;
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: $donezo-border-color;
         }
 
         // Last item - no vertical line to next item
@@ -399,15 +423,15 @@
         transition: background-color $donezo-transition-fast;
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: $donezo-bg-tertiary;
         }
 
         .donezo-sidebar-user-avatar {
             width: 40px;
             height: 40px;
             border-radius: $donezo-radius-full;
-            background-color: $donezo-accent;
-            color: $donezo-primary-dark;
+            background: linear-gradient(135deg, $donezo-primary, $donezo-primary-light);
+            color: $donezo-text-white;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -430,7 +454,7 @@
             .donezo-sidebar-user-name {
                 font-size: $donezo-font-size-sm;
                 font-weight: $donezo-font-weight-semibold;
-                color: $donezo-text-white;
+                color: $donezo-text-primary;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -438,7 +462,7 @@
 
             .donezo-sidebar-user-email {
                 font-size: $donezo-font-size-xs;
-                color: rgba(255, 255, 255, 0.7);
+                color: $donezo-text-muted;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -446,7 +470,7 @@
         }
 
         .donezo-sidebar-user-action {
-            color: rgba(255, 255, 255, 0.7);
+            color: $donezo-text-muted;
             font-size: $donezo-font-size-base;
             transition: transform $donezo-transition-fast;
         }
